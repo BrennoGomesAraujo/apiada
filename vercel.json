@@ -1,7 +1,7 @@
 {
   "framework": null,
   "outputDirectory": "public",
-  "cleanUrls": true,
+  "cleanUrls": false,
   "rewrites": [
     {
       "source": "/v1/:path*",
@@ -42,6 +42,10 @@
     {
       "source": "/admin",
       "destination": "/admin.html"
+    },
+    {
+      "source": "/erros",
+      "destination": "/index.html"
     }
   ],
   "headers": [

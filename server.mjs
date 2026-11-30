@@ -16,7 +16,7 @@ const types = {
   '.csv': 'text/csv; charset=utf-8',
   '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
 };
-const pages = new Set(['/', '/explorar', '/contribuir', '/docs', '/privacidade', '/termos', '/conta']);
+const pages = new Set(['/', '/explorar', '/contribuir', '/docs', '/privacidade', '/termos', '/conta', '/erros']);
 const port = Number(process.env.PORT || 3000);
 
 const server = http.createServer(async (req, res) => {
@@ -38,7 +38,8 @@ const server = http.createServer(async (req, res) => {
     res.end(data);
   } catch {
     res.statusCode = 404;
-    res.end('Não encontrado');
+    res.setHeader('Content-Type','text/html; charset=utf-8');
+    res.end(await readFile(resolve(root,'404.html')).catch(()=>Buffer.from('Página não encontrada')));
   }
 });
 server.on('error', (error) => {

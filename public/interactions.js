@@ -1,3 +1,4 @@
+import {notify} from './notifications.js';
 // Vanilla adaptations of Bencho's Eye Tracker, Seek and Action Node ideas.
 // See docs/microinteractions.md. No React runtime or additional navigation layer.
 const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -22,7 +23,7 @@ export function Search(input){
 }
 // Clipboard fallback also works in older browsers and some embedded webviews.
 export async function copyText(text){if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(text);return;}catch{}}const t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.cssText='position:fixed;left:0;top:0;opacity:0;width:1px;height:1px';const focus=document.activeElement;document.body.append(t);t.select();t.setSelectionRange(0,t.value.length);let ok=false;try{ok=document.execCommand('copy')}catch{}finally{t.remove();focus?.focus?.({preventScroll:true});}if(!ok)throw Error('Cópia não permitida pelo navegador.');}
-function feedback(text){let t=document.getElementById('action-toast');if(!t){t=document.createElement('div');t.id='action-toast';t.className='social-toast';t.setAttribute('role','status');document.body.append(t)}t.textContent=text;t.classList.add('visible');clearTimeout(t.timer);t.timer=setTimeout(()=>t.classList.remove('visible'),2600)}
+function feedback(text){notify(text,text.includes('manualmente')?'info':'success')}
 function manualShare(text,url){const d=document.createElement('dialog');d.className='share-dialog card';const title=document.createElement('h2');title.textContent='Compartilhar';const area=document.createElement('textarea');area.readOnly=true;area.value=text+(url?'\n'+url:'');const copy=document.createElement('button');copy.type='button';copy.className='primary';copy.textContent='Copiar';copy.onclick=async()=>{try{await copyText(area.value);feedback('Copiado!');d.close()}catch{area.focus();area.select();feedback('Selecione o texto e copie manualmente.')}};const close=document.createElement('button');close.type='button';close.className='secondary';close.textContent='Fechar';close.onclick=()=>d.close();const whatsapp=document.createElement('a');whatsapp.className='secondary';whatsapp.textContent='WhatsApp ↗';whatsapp.href='https://wa.me/?text='+encodeURIComponent(area.value);whatsapp.target='_blank';whatsapp.rel='noopener noreferrer';d.append(title,area,copy,whatsapp,close);document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();}
 let openCorner=null;
 document.addEventListener('pointerdown',e=>{if(openCorner&&!openCorner.contains(e.target))openCorner.closeMenu()},{passive:true});

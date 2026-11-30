@@ -120,3 +120,10 @@ Copie o `.env.local` da versão anterior e rode `npm.cmd run dev`. Não publique
 ## Correção 3.2.1 — sessões antigas
 
 A consulta de identidade trata respostas de token inválido (HTTP 400/401/403) como sessão expirada, tenta renovar quando existe refresh token e limpa somente cookies inválidos se a recuperação falhar com HTTP 401. Falhas temporárias e erros de configuração da chave pública são distinguidos. Não há alterações de esquema ou de MFA. Reinicie o servidor após atualizar. Se a sessão antiga não puder ser renovada, entre novamente uma vez.
+
+## Versão 3.3
+Central de notificações com histórico da aba (sem tokens ou dados de autenticação persistidos), alternância Cards/Lista no feed, biblioteca e administração, novo modelo Excel com cabeçalhos compatíveis e guia separado, página `/erros` e página 404. Códigos REST permanecem iguais. Nenhuma migração adicional necessária.
+
+## 3.3.1 — Publicação Vercel
+
+Rotas HTML explícitas com cleanUrls desativado; página public/404.html; diagnósticos de transporte Supabase sem segredos. Configure as variáveis na Vercel antes do novo deploy. Teste /v1/health e /v1/daily; READY não garante conexão com o banco.

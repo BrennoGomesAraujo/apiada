@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {errorTitle,errors} from '../public/errors.js';
+import {parseSheet} from '../public/spreadsheet.js';
+test('friendly errors keep original API identifiers',()=>{assert.equal(errorTitle('DUPLICATE_CONTENT'),'Essa a gente já ouviu');assert.equal(errorTitle('RATE_LIMIT_EXCEEDED'),'Uma pausa para o café');assert.equal(errorTitle('UNKNOWN'),'Ops, algo escapou');assert.ok(errors.some(x=>x[0]===404))});
+test('empty import model is rejected with useful instruction',async()=>{const raw=await readFile(new URL('../public/modelo-importacao.csv',import.meta.url));await assert.rejects(()=>parseSheet(new File([raw],'modelo.csv')), /aba Importar/)});
+test('same import headers accept populated data',async()=>{const raw=await readFile(new URL('../public/modelo-importacao.csv',import.meta.url),'utf8');const result=await parseSheet(new File([raw+'joke;everyday;Texto de teste;;;light;;\r\n'],'modelo.csv'));assert.deepEqual(result,[{type:'joke',category:'everyday',content:'Texto de teste',intensity:'light'}])});
+test('error route included in Vercel configuration',async()=>{const v=JSON.parse(await readFile(new URL('../vercel.json',import.meta.url),'utf8'));assert.ok(v.rewrites.some(x=>x.source==='/erros'));const html=await readFile(new URL('../public/404.html',import.meta.url),'utf8');assert.match(html,/A piada se perdeu/)});
+test('Vercel HTML rewrites use explicit extensions with cleanUrls disabled',async()=>{const v=JSON.parse(await readFile(new URL('../vercel.json',import.meta.url),'utf8'));assert.equal(v.cleanUrls,false);for(const route of ['/conta','/explorar','/docs','/contribuir','/erros','/admin']){const rule=v.rewrites.find(x=>x.source===route);assert.ok(rule);assert.equal(rule.destination,route==='/admin'?'/admin.html':'/index.html');await readFile(new URL('../public'+rule.destination,import.meta.url));}assert.ok(v.rewrites.find(x=>x.source==='/v1/:path*'));});
