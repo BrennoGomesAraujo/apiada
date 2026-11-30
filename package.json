@@ -1,0 +1,16 @@
+{
+  "name": "apiada",
+  "version": "3.2.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env.local server.mjs",
+    "start": "node --env-file-if-exists=.env.local server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check lib/api.mjs && node --check public/app.js && node --check public/admin.js && node --check public/workspace.js && node --check public/spreadsheet.js && node --check public/icons.js && node --check server.mjs && node --check public/social.js && node --check public/interactions.js && node --check public/session.js",
+    "vendor:icons": "node scripts/vendor-icons.mjs"
+  }
+}

@@ -1,0 +1,1449 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Apiada Public API",
+    "version": "3.0.0",
+    "description": "Consulta anônima (60/min/IP) ou token opcional (120/min/chave). Tokens são somente leitura. Crie e revogue no painel /conta."
+  },
+  "servers": [
+    {
+      "url": "https://api.apiada.com/v1",
+      "description": "Após publicação"
+    },
+    {
+      "url": "http://localhost:3000/v1"
+    }
+  ],
+  "paths": {
+    "/random": {
+      "get": {
+        "summary": "Conteúdo aleatório",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "intensity",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "light",
+                "moderate",
+                "dark",
+                "any"
+              ],
+              "default": "light"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "pt-BR"
+            }
+          },
+          {
+            "name": "safe",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "exclude_flags",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "exclude_ids",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "amount",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso"
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "429": {
+            "description": "Limite atingido"
+          },
+          "503": {
+            "description": "Indisponível"
+          }
+        },
+        "security": [
+          {},
+          {
+            "ApiadaBearer": []
+          },
+          {
+            "ApiadaKey": []
+          }
+        ]
+      }
+    },
+    "/jokes/random": {
+      "get": {
+        "summary": "Piada aleatória",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "intensity",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "light",
+                "moderate",
+                "dark",
+                "any"
+              ],
+              "default": "light"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "pt-BR"
+            }
+          },
+          {
+            "name": "safe",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "exclude_flags",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "exclude_ids",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "amount",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso"
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "429": {
+            "description": "Limite atingido"
+          },
+          "503": {
+            "description": "Indisponível"
+          }
+        },
+        "security": [
+          {},
+          {
+            "ApiadaBearer": []
+          },
+          {
+            "ApiadaKey": []
+          }
+        ]
+      }
+    },
+    "/puns/random": {
+      "get": {
+        "summary": "Trocadilho aleatório",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "intensity",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "light",
+                "moderate",
+                "dark",
+                "any"
+              ],
+              "default": "light"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "pt-BR"
+            }
+          },
+          {
+            "name": "safe",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "exclude_flags",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "exclude_ids",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "amount",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso"
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "429": {
+            "description": "Limite atingido"
+          },
+          "503": {
+            "description": "Indisponível"
+          }
+        },
+        "security": [
+          {},
+          {
+            "ApiadaBearer": []
+          },
+          {
+            "ApiadaKey": []
+          }
+        ]
+      }
+    },
+    "/quotes/random": {
+      "get": {
+        "summary": "Frase aleatória",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "intensity",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "light",
+                "moderate",
+                "dark",
+                "any"
+              ],
+              "default": "light"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "pt-BR"
+            }
+          },
+          {
+            "name": "safe",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "exclude_flags",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "exclude_ids",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "amount",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso"
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "429": {
+            "description": "Limite atingido"
+          },
+          "503": {
+            "description": "Indisponível"
+          }
+        },
+        "security": [
+          {},
+          {
+            "ApiadaBearer": []
+          },
+          {
+            "ApiadaKey": []
+          }
+        ]
+      }
+    },
+    "/daily": {
+      "get": {
+        "summary": "Destaques diários",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Sucesso"
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "429": {
+            "description": "Limite atingido"
+          },
+          "503": {
+            "description": "Indisponível"
+          }
+        },
+        "security": [
+          {},
+          {
+            "ApiadaBearer": []
+          },
+          {
+            "ApiadaKey": []
+          }
+        ]
+      }
+    },
+    "/daily/{type}": {
+      "get": {
+        "summary": "Destaque por tipo",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso"
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "429": {
+            "description": "Limite atingido"
+          },
+          "503": {
+            "description": "Indisponível"
+          }
+        },
+        "security": [
+          {},
+          {
+            "ApiadaBearer": []
+          },
+          {
+            "ApiadaKey": []
+          }
+        ]
+      }
+    },
+    "/contents": {
+      "get": {
+        "summary": "Listagem de conteúdos",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "intensity",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "light",
+                "moderate",
+                "dark",
+                "any"
+              ],
+              "default": "light"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "pt-BR"
+            }
+          },
+          {
+            "name": "safe",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "exclude_flags",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "exclude_ids",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "amount",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso"
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "429": {
+            "description": "Limite atingido"
+          },
+          "503": {
+            "description": "Indisponível"
+          }
+        },
+        "security": [
+          {},
+          {
+            "ApiadaBearer": []
+          },
+          {
+            "ApiadaKey": []
+          }
+        ]
+      }
+    },
+    "/contents/{id}": {
+      "get": {
+        "summary": "Conteúdo por ID",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "intensity",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "light",
+                "moderate",
+                "dark",
+                "any"
+              ],
+              "default": "light"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "pt-BR"
+            }
+          },
+          {
+            "name": "safe",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "exclude_flags",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "exclude_ids",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "amount",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso"
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "429": {
+            "description": "Limite atingido"
+          },
+          "503": {
+            "description": "Indisponível"
+          }
+        },
+        "security": [
+          {},
+          {
+            "ApiadaBearer": []
+          },
+          {
+            "ApiadaKey": []
+          }
+        ]
+      }
+    },
+    "/search": {
+      "get": {
+        "summary": "Pesquisa textual",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "intensity",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "light",
+                "moderate",
+                "dark",
+                "any"
+              ],
+              "default": "light"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "pt-BR"
+            }
+          },
+          {
+            "name": "safe",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "exclude_flags",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "exclude_ids",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "amount",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso"
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "429": {
+            "description": "Limite atingido"
+          },
+          "503": {
+            "description": "Indisponível"
+          }
+        },
+        "security": [
+          {},
+          {
+            "ApiadaBearer": []
+          },
+          {
+            "ApiadaKey": []
+          }
+        ]
+      }
+    },
+    "/categories": {
+      "get": {
+        "summary": "Categorias",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Sucesso"
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "429": {
+            "description": "Limite atingido"
+          },
+          "503": {
+            "description": "Indisponível"
+          }
+        },
+        "security": [
+          {},
+          {
+            "ApiadaBearer": []
+          },
+          {
+            "ApiadaKey": []
+          }
+        ]
+      }
+    },
+    "/types": {
+      "get": {
+        "summary": "Tipos",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Sucesso"
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "429": {
+            "description": "Limite atingido"
+          },
+          "503": {
+            "description": "Indisponível"
+          }
+        },
+        "security": [
+          {},
+          {
+            "ApiadaBearer": []
+          },
+          {
+            "ApiadaKey": []
+          }
+        ]
+      }
+    },
+    "/intensities": {
+      "get": {
+        "summary": "Intensidades",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Sucesso"
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "429": {
+            "description": "Limite atingido"
+          },
+          "503": {
+            "description": "Indisponível"
+          }
+        },
+        "security": [
+          {},
+          {
+            "ApiadaBearer": []
+          },
+          {
+            "ApiadaKey": []
+          }
+        ]
+      }
+    },
+    "/tags": {
+      "get": {
+        "summary": "Tags",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Sucesso"
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "429": {
+            "description": "Limite atingido"
+          },
+          "503": {
+            "description": "Indisponível"
+          }
+        },
+        "security": [
+          {},
+          {
+            "ApiadaBearer": []
+          },
+          {
+            "ApiadaKey": []
+          }
+        ]
+      }
+    },
+    "/stats": {
+      "get": {
+        "summary": "Estatísticas",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Sucesso"
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "429": {
+            "description": "Limite atingido"
+          },
+          "503": {
+            "description": "Indisponível"
+          }
+        },
+        "security": [
+          {},
+          {
+            "ApiadaBearer": []
+          },
+          {
+            "ApiadaKey": []
+          }
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Disponibilidade",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Sucesso"
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "429": {
+            "description": "Limite atingido"
+          },
+          "503": {
+            "description": "Indisponível"
+          }
+        }
+      }
+    },
+    "/submissions": {
+      "post": {
+        "summary": "Enviar contribuição",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "type",
+                  "category",
+                  "accept_terms",
+                  "captcha_token"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "category": {
+                    "type": "string"
+                  },
+                  "accept_terms": {
+                    "type": "boolean"
+                  },
+                  "captcha_token": {
+                    "type": "string"
+                  },
+                  "content": {
+                    "type": "string"
+                  },
+                  "setup": {
+                    "type": "string"
+                  },
+                  "punchline": {
+                    "type": "string"
+                  },
+                  "intensity": {
+                    "type": "string"
+                  },
+                  "language": {
+                    "type": "string"
+                  },
+                  "author_name": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "type": "string"
+                  },
+                  "flags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Sucesso"
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "429": {
+            "description": "Limite atingido"
+          },
+          "503": {
+            "description": "Indisponível"
+          },
+          "201": {
+            "description": "Criado"
+          },
+          "409": {
+            "description": "Conteúdo duplicado"
+          },
+          "404": {
+            "description": "Não encontrado"
+          }
+        }
+      }
+    },
+    "/submissions/status": {
+      "post": {
+        "summary": "Consultar protocolo",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "protocol"
+                ],
+                "properties": {
+                  "protocol": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Sucesso"
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "429": {
+            "description": "Limite atingido"
+          },
+          "503": {
+            "description": "Indisponível"
+          },
+          "201": {
+            "description": "Criado"
+          },
+          "409": {
+            "description": "Conteúdo duplicado"
+          },
+          "404": {
+            "description": "Não encontrado"
+          }
+        }
+      }
+    },
+    "/contents/{id}/report": {
+      "post": {
+        "summary": "Denunciar",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "reason",
+                  "captcha_token"
+                ],
+                "properties": {
+                  "reason": {
+                    "type": "string"
+                  },
+                  "captcha_token": {
+                    "type": "string"
+                  },
+                  "details": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Sucesso"
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "429": {
+            "description": "Limite atingido"
+          },
+          "503": {
+            "description": "Indisponível"
+          },
+          "201": {
+            "description": "Criado"
+          },
+          "409": {
+            "description": "Conteúdo duplicado"
+          },
+          "404": {
+            "description": "Não encontrado"
+          }
+        }
+      }
+    },
+    "/contents/{id}/like": {
+      "post": {
+        "summary": "Curtir",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "captcha_token"
+                ],
+                "properties": {
+                  "captcha_token": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Sucesso"
+          },
+          "400": {
+            "description": "Dados inválidos"
+          },
+          "429": {
+            "description": "Limite atingido"
+          },
+          "503": {
+            "description": "Indisponível"
+          },
+          "201": {
+            "description": "Criado"
+          },
+          "409": {
+            "description": "Conteúdo duplicado"
+          },
+          "404": {
+            "description": "Não encontrado"
+          }
+        }
+      }
+    },
+    "/rankings": {
+      "get": {
+        "summary": "Ranking de conteúdo leve por período",
+        "parameters": [
+          {
+            "name": "period",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "week",
+                "month",
+                "year",
+                "all"
+              ],
+              "default": "week"
+            }
+          },
+          {
+            "name": "metric",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "rating",
+                "likes"
+              ],
+              "default": "rating"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Até 50 conteúdos com métricas do período"
+          },
+          "400": {
+            "description": "Parâmetro inválido"
+          },
+          "429": {
+            "description": "Limite atingido"
+          }
+        }
+      }
+    },
+    "/social/summary": {
+      "get": {
+        "summary": "Curtidas e avaliações públicas agregadas",
+        "parameters": [
+          {
+            "name": "ids",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Até 50 UUIDs separados por vírgula"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Mapa de métricas por ID"
+          },
+          "400": {
+            "description": "ID inválido"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiadaBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Token apd_ criado no painel de conta."
+      },
+      "ApiadaKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    }
+  }
+}
