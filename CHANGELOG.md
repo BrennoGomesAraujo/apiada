@@ -11,6 +11,12 @@
 
 # Changelog
 
+## 4.0.0-alpha.6
+- Back to the old identity. The mascot is now the smile from the home ticket — a ring, two short eyes and one curve — on the old butter tile in the header; the eyes and mouth turn with the pointer on a sphere (Bencho's MIT Eye tracker projection, attribution kept in `public/watcher.js`). The home ticket's smile follows the pointer too. The 3D blob, the navigation pill and the word-by-word headings from alpha.5 are gone.
+- Fixed the show-password button jumping out of place while pressed (a global `button:active{transform}` replaced its centring transform).
+- Login accepts an e-mail or a username (`@usuario` or `usuario`). The username is resolved to its e-mail on the server (new service-role function `account_login_email`, migration `202612020001_login_by_username.sql`); an unknown username gets the same error and about the same response time as a wrong password.
+- Dark mode now ignites: a wall of fire sweeps the whole page from the flame button, with embers and a short shake; leaving Dark mode is a golden dawn. The quiet circular reveal stays for the sun/moon theme button. Reduced motion and Save-Data skip the effect.
+
 ## 4.0.0-alpha.5
 - New mascot "Ada" (`public/watcher.js`): hop with squash and stretch, a tuft that lags the body, cheeks, eye glints, wink, smirk in Dark mode, sleep after a long quiet, a ground shadow, and a typed speech bubble in Portuguese. Still built on Bencho's MIT Eye tracker projection (attribution kept in the file).
 - Mascot reacts to the site: like and copy make her laugh or wink, navigation makes her blink (`apiada:react` event).

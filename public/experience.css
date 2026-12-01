@@ -73,48 +73,42 @@ html.palette-reveal{view-transition-name:root!important}html.palette-reveal .nav
 @media(max-width:360px){.nav .brand{font-size:21px;gap:4px}.nav .brand .watcher-3d{--watch-size:29px}.nav-tools{gap:3px}.workspace-overview .workspace-welcome .welcome-face{flex-basis:60px;width:60px}.workspace-welcome .welcome-face .watcher-3d{width:60px;height:60px;flex-basis:60px}.workspace-overview .metric-card:last-child{grid-template-columns:32px minmax(0,1fr);grid-template-rows:auto auto auto}.metric-card:last-child .text-link{grid-column:2;grid-row:3}}
 html[data-theme] .workspace-page .workspace-nav .workspace-group button[aria-selected=true]{background:var(--accent);color:var(--ink)}
 
-/* ══ 4.0.0-alpha.5 — Ada, the mascot, and a fluid motion layer ═══════════════════════
+/* ══ 4.0.0-alpha.6 — the smile mascot ═══════════════════════════════════════════════
    See public/watcher.js. Bencho's tokens (--bg, --card, --fill-on, --fill-slab, --font-ui,
-   --ink) are mapped here to what Apiada already uses for the same job, and defined on the
+   --ink) are mapped to what Apiada already uses for the same job, and defined on the
    mascot's own root so nothing leaks into the rest of the site:
-     --card       → the surface colour          --font-ui → the site's UI font (tokens.css)
-     --fill-slab  → the body's mid butter       --fill-on  → the face's ink
+     --card      → the surface colour                 --font-ui → the site's UI font (tokens.css)
+     --fill-slab → the tile behind the face           --fill-on → the face's ink
      --bg / --ink → already the site's own, left as they are */
-.watcher-3d{--card:var(--surface);--fill-slab:var(--watch-mid);--fill-on:var(--watch-face);--watch-cheek:#f28c6b}
-html[data-mode=dark] .watcher-3d{--watch-cheek:#ff8f78}
-/* the ball is the slab and the eyes its ink: a butter body with dark eyes on the light
-   theme, a coral body with a darker face in Dark mode */
-.watcher-3d .watch-eye{fill:var(--fill-on)}
-.watcher-3d .watch-glint{fill:#fff;opacity:.9}
-.watcher-3d .watch-cheek{fill:var(--watch-cheek);transition:none}
-.watcher-3d .watch-tuft path{stroke:var(--watch-base)}
-.watcher-3d .watch-tuft circle{fill:var(--watch-dark)}
-.watcher-3d .watch-shadow{fill:#2a1a10;transform-origin:50px 99px}
-/* her body does the pressing and the hopping; CSS must not fight it with a second transform */
-.watcher-3d svg{filter:none}
+.watcher-3d{--mascot-ink:#412a1c;--tile:#f9d84a;--card:var(--surface);--fill-slab:var(--tile);--fill-on:var(--mascot-ink);--watch-face:var(--mascot-ink);color:var(--mascot-ink)}
+.watch-tile-cream{--tile:#fff6dc}
+.watch-bare{--mascot-ink:currentColor}
+html[data-mode=dark] .watcher-3d:not(.watch-bare){--tile:#ff694f;--mascot-ink:#2a0f09}
+html[data-mode=dark] .watch-tile-cream{--tile:#2a1a15;--mascot-ink:#ff947e}
+/* the ring and the mouth are strokes, the eyes are filled strokes: all one ink */
+.watcher-3d .watch-tile{fill:var(--tile)}
+.watcher-3d .watch-ring{fill:none;stroke:var(--mascot-ink)!important}
+.watcher-3d .watch-mouth{fill:none!important;stroke:var(--mascot-ink)!important}
+.watcher-3d .watch-eye{fill:var(--mascot-ink);animation:none!important}
+.watcher-3d svg{filter:none;transform-origin:50% 55%}
+.watch-tile-butter svg,.watch-tile-cream svg{filter:drop-shadow(0 2px 2px #4a2f1a24)}
 .watcher-play,.watcher-play:hover,.watcher-play:active,.watcher-3d:active{transform:none;scale:none}
+.watcher-play{border-radius:30%}
 .watcher-play:focus-visible{outline:2px solid var(--wood);outline-offset:4px}
+.smile-mark .watcher-3d{--watch-size:100%;width:100%;height:100%;flex-basis:auto}
 /* the chat bubble: the site's own ink and accent, a square corner pointing back at her */
 .watch-say{display:inline-flex;align-items:center;gap:2px;font-family:var(--font-ui);border-radius:12px 3px 12px 12px;box-shadow:inset 0 -1.5px 0 #0001;white-space:nowrap;max-width:min(230px,70vw);transition:opacity .16s,transform .26s var(--ease-spring)}
 .watch-caret{width:1.5px;height:12px;border-radius:1px;background:var(--accent);animation:watch-caret 1s steps(1) infinite}
 .watch-say:not(.on) .watch-caret{animation:none}
 .watch-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @keyframes watch-caret{50%{opacity:0}}
-
-/* a press gives under the finger and springs back out, the same way everywhere */
-.primary,.secondary,.icon-button,.feed-tab,.view-switch button,.pin-toggle,.button-02{transition:transform .42s var(--ease-spring),background-color .2s,color .2s,border-color .2s,box-shadow .2s,opacity .2s}
-.primary:active,.secondary:active,.icon-button:active,.feed-tab:active,.view-switch button:active,.pin-toggle:active{transform:scale(.95);transition-duration:.14s}
 /* cards arrive in a quick cascade (motion.js sets --enter-delay) */
-.card.enter{animation:card-rise .6s var(--ease-spring) backwards;animation-delay:var(--enter-delay,0ms)}
-@keyframes card-rise{from{opacity:0;transform:translateY(18px) scale(.97)}}
-/* headings arrive word by word */
-.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}
-.w>span{display:inline-block;animation:word-rise .75s var(--ease-spring) backwards;animation-delay:calc(var(--i,0)*65ms)}
-@keyframes word-rise{from{transform:translateY(105%) rotate(4deg);opacity:0}}
-/* the navigation pill travels instead of jumping */
-.nav nav{position:relative}
-.nav-pill{position:absolute;left:0;top:0;border-radius:999px;background:var(--soft);pointer-events:none;z-index:0;transition:transform .5s var(--ease-spring),width .5s var(--ease-spring),height .3s,opacity .2s}
-.nav nav[data-pill] a{position:relative;z-index:1}
-html[data-theme] .nav nav[data-pill] a[aria-current=page],.nav nav[data-pill] a[aria-current=page]{background:transparent}
-@media(prefers-reduced-motion:reduce){.card.enter,.w>span{animation:none!important}.nav-pill{transition:none}.watch-say{transition:none}.watch-caret{animation:none}}
+.card.enter{animation:card-rise .55s var(--ease-spring) backwards;animation-delay:var(--enter-delay,0ms)}
+@keyframes card-rise{from{opacity:0;transform:translateY(16px) scale(.98)}}
 @media(max-width:480px){.explore-page .filters select{flex:1 1 100%;min-width:0}}
+@media(prefers-reduced-motion:reduce){.card.enter{animation:none!important}.watch-say{transition:none}.watch-caret{animation:none}}
+
+/* the fire canvas rides the page-reveal transition as its own layer, above both snapshots */
+html.palette-reveal::view-transition-group(fx-fire){z-index:9;animation:none}
+html.palette-reveal::view-transition-old(fx-fire){display:none}
+html.palette-reveal::view-transition-new(fx-fire){animation:none;mix-blend-mode:normal}
