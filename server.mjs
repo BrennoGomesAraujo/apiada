@@ -28,7 +28,7 @@ const server = http.createServer(async (req, res) => {
   if (/^\/(?:api\/)?v1(?:\/|$)|^\/admin-api\//.test(pathname)) {
     return handle(req, res);
   }
-  const name = (pages.has(pathname)||/^\/p\/[0-9a-f-]{36}$/i.test(pathname)) ? 'index.html' : pathname === '/admin' ? 'admin.html' : pathname.slice(1);
+  const name = (pages.has(pathname)||/^\/p\/[0-9a-f-]{36}$/i.test(pathname)||/^\/u\/[a-z0-9_]{3,24}$/i.test(pathname)) ? 'index.html' : pathname === '/admin' ? 'admin.html' : pathname.slice(1);
   const file = resolve(root, name);
   const rel = relative(root, file);
   if (!rel || rel === '..' || rel.startsWith('..' + sep) || isAbsolute(rel)) {

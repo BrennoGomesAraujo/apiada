@@ -54,6 +54,10 @@
     {
       "source": "/p/:id",
       "destination": "/index.html"
+    },
+    {
+      "source": "/u/:username",
+      "destination": "/index.html"
     }
   ],
   "headers": [

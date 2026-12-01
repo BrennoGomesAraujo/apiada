@@ -11,6 +11,7 @@ const loaders={
  '/explorar':()=>import('./routes/explorar.js'),
  '/maratona':()=>import('./routes/maratona.js'),
  '/p':()=>import('./routes/leitor.js'),
+ '/u':()=>import('./routes/perfil.js'),
  '/contribuir':()=>import('./routes/contribuir.js'),
  '/docs':()=>import('./routes/docs.js'),
  '/termos':()=>import('./routes/legal.js'),
@@ -21,7 +22,7 @@ const loaders={
 async function renderRoute(main,route){
  main.setAttribute('aria-busy','true');
  const placeholder=document.createElement('div');placeholder.className='route-loading';placeholder.setAttribute('role','status');placeholder.textContent='Carregando…';main.replaceChildren(placeholder);
- try{const module=await (loaders[route]||(route.startsWith('/p/')?loaders['/p']:loaders['/']))();if(!main.isConnected)return;main.replaceChildren();await module.default(main,route);}
+ try{const module=await (loaders[route]||(route.startsWith('/p/')?loaders['/p']:route.startsWith('/u/')?loaders['/u']:loaders['/']))();if(!main.isConnected)return;main.replaceChildren();await module.default(main,route);}
  catch(e){if(!main.isConnected)return;main.replaceChildren();const h=document.createElement('h2');h.textContent='Deu ruim aqui.';const p=document.createElement('p');p.textContent=e.message||'Tente novamente.';const b=document.createElement('button');b.className='primary';b.textContent='Tentar novamente';b.onclick=()=>renderRoute(main,route);main.append(h,p,b);}
  finally{main.removeAttribute('aria-busy');}
 }
@@ -29,10 +30,10 @@ async function renderRoute(main,route){
 // identical HTML shells or install a second navigation implementation.
 const publicRoutes=new Set(['/','/explorar','/docs','/termos','/privacidade','/erros','/maratona']);
 const routeOf=url=>url.pathname.replace(/\/$/,'')||'/';
-const isPublic=route=>publicRoutes.has(route)||/^\/p\/[0-9a-f-]{36}$/i.test(route);
+const isPublic=route=>publicRoutes.has(route)||/^\/p\/[0-9a-f-]{36}$/i.test(route)||/^\/u\/[a-z0-9_]{3,24}$/i.test(route);
 // Smart loading: route modules are fetched before they are needed (hover, touch, focus and idle time), so a click only renders.
 const warmed=new Set();
-function warm(route,data=false){const key=route.startsWith('/p/')?'/p':route;if(!loaders[key])return;if(!warmed.has(key)){warmed.add(key);loaders[key]().catch(()=>warmed.delete(key));}if(data)loaders[key]().then(m=>m.prefetch?.()).catch(()=>{});}
+function warm(route,data=false){const key=route.startsWith('/p/')?'/p':route.startsWith('/u/')?'/u':route;if(!loaders[key])return;if(!warmed.has(key)){warmed.add(key);loaders[key]().catch(()=>warmed.delete(key));}if(data)loaders[key]().then(m=>m.prefetch?.()).catch(()=>{});}
 const warmFrom=e=>{const a=e.target.closest?.('a[href]');if(!a)return;try{const u=new URL(a.href);if(u.origin===location.origin)warm(routeOf(u),true)}catch{}};
 for(const ev of ['pointerover','touchstart','focusin'])document.addEventListener(ev,warmFrom,{passive:true,capture:true});
 if(!navigator.connection?.saveData)(window.requestIdleCallback||(f=>setTimeout(f,1200)))(()=>{for(const r of ['/explorar','/maratona','/p','/contribuir'])warm(r)},{timeout:3000});
