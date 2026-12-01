@@ -85,7 +85,7 @@ Use o repositório pessoal `BrennoGomesAraujo/apiada`, branch main, projeto Verc
 Clone `https://github.com/BrennoGomesAraujo/apiada.git`, copie os arquivos extraídos para dentro do clone (sem substituir `.git` ou copiar `.env.local`), execute `git add .`, `git status`, `git commit -m "Release Apiada 2.0"`, `git push origin main`.
 
 ### Morphicons (opcional)
-O site utiliza a animação CSS dos botões independentemente da biblioteca. Para experimentar o motor real de morph SVG, revise a versão e instale uma versão fixa (`npm.cmd install --save-exact morphicons@2.0.2`), depois `npm.cmd run vendor:icons`. A integração opcional não foi executada neste ambiente por falha de DNS do npm; se o módulo não carregar, os ícones locais continuam disponíveis. Referência: https://www.morphicons.com/docs. Aplique apenas após revisar o pacote, seus termos e arquivos gerados.
+A partir da Alpha.3, Morphicons 1.7.1 é instalado pelo npm e copiado para a saída estática no postinstall/build. O SVG local permanece como fallback caso o módulo não carregue. A instalação da dependência não foi validada neste ambiente por falha de DNS do npm.
 
 ## Apiada 3.0 — Comunidade & moderação
 
@@ -134,3 +134,7 @@ Consulte [docs/RELEASE-4.md](docs/RELEASE-4.md) para escopo, testes, migração 
 
 ## Atualização alpha.2
 Leia [notas da versão](docs/RELEASE-4.0-alpha.2.md) antes de publicar.
+
+## Alpha.3 — Microinterações
+
+Execute `npm.cmd install` antes de `npm.cmd run dev`. O postinstall copia Morphicons 1.7.1 para public/vendor; a Vercel também executa `npm run build`. Sem CDN. Veja [notas da versão](docs/RELEASE-4.0-alpha.3.md).

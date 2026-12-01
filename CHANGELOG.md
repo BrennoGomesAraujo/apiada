@@ -1,3 +1,9 @@
+## 4.0.0-alpha.3
+- Mascote SVG com projeção esférica e boca integrada.
+- Reações de comentários persistidas no Supabase.
+- Código MFA em seis células, integrado à verificação real.
+- Morphicons 1.7.1 no build, fallback local.
+
 # Changelog
 ## 4.0.0-alpha.1
 Fundação modular, bootstrap, cache de leituras públicas, navegação mobile, feed incremental, Maratona simplificada, leitor de histórias, compartilhamento direto e cabeçalhos de segurança report-only. 35 testes automatizados. Veja docs/RELEASE-4.md para limites e critérios. Não é a versão 4.0 final.

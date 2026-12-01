@@ -3,18 +3,7 @@ import {notify} from './notifications.js';
 // See docs/microinteractions.md. No React runtime or additional navigation layer.
 const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||!!navigator.connection?.saveData;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
-export function EyeTracker(brand){
- if(!brand||brand.querySelector('.eye-tracker'))return;
- const old=brand.querySelector('img');if(!old)return;
- const face=document.createElement('span');face.className='eye-tracker';face.setAttribute('aria-hidden','true');
- face.innerHTML='<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#f7d978"/><g fill="#3d2a21"><rect class="watch-eye" x="11" y="12" width="5" height="9" rx="2.5"/><rect class="watch-eye" x="24" y="12" width="5" height="9" rx="2.5"/></g><path class="watch-mouth" d="M13 25q7 8 14 0" stroke="#3d2a21" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg>';old.replaceWith(face);
- const eyes=[...face.querySelectorAll('.watch-eye')],mouth=face.querySelector('.watch-mouth');let target=[0,0],pos=[0,0],vel=[0,0],frame=0,last=0;face.addEventListener('pointerenter',()=>face.classList.add('smiling'));face.addEventListener('pointerleave',()=>face.classList.remove('smiling'));
- // One yaw/pitch pair for both eyes. The far eye narrows, suggesting a curved surface.
- // Stop scheduling frames after the spring settles; damping uses elapsed frame time.
- function tick(t){const dt=last?clamp((t-last)/16.67,.3,2.5):1;last=t;for(let i=0;i<2;i++){vel[i]=(vel[i]+(target[i]-pos[i])*.15*dt)*Math.pow(.7,dt);pos[i]+=vel[i]*dt;}eyes.forEach((eye,i)=>{const side=i?1:-1;const scale=1-.2*Math.max(0,side*pos[0]);eye.style.transform=`translate(${pos[0]*5}px,${pos[1]*4}px) scaleX(${scale})`});mouth.setAttribute('d',`M${13+pos[0]*3} ${25+pos[1]*2}q7 ${(face.classList.contains('smiling')?11:8)-Math.abs(pos[0])*3+pos[1]*2} 14 0`);if(pos.some((v,i)=>Math.abs(v-target[i])>.008||Math.abs(vel[i])>.008)){frame=requestAnimationFrame(tick)}else{frame=0;last=0}}
- function drive(x,y){if(reduce())return;target=[x,y];if(!frame)frame=requestAnimationFrame(tick)}
- let bounds;function measure(){bounds=face.getBoundingClientRect()}measure();window.addEventListener('resize',measure,{passive:true});window.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||document.hidden||reduce())return;const b=bounds;const dx=e.clientX-b.left-b.width/2,dy=e.clientY-b.top-b.height/2;const d=Math.max(100,Math.hypot(dx,dy));drive(dx/d,dy/d)},{passive:true});document.documentElement.addEventListener('pointerleave',()=>drive(0,0));window.addEventListener('blur',()=>drive(0,0));document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0;last=0}else{measure();drive(0,0)}});
-}
+export { Watcher as EyeTracker } from './watcher.js';
 export function Search(input){
  if(!input||input.parentElement.classList.contains('seek'))return;const box=document.createElement('div');box.className='seek';input.before(box);box.append(input);const b=document.createElement('button');b.type='button';b.className='seek-lens';b.setAttribute('aria-label','Abrir pesquisa');b.setAttribute('aria-expanded','false');b.innerHTML='<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5" stroke-linecap="round"/></svg>';box.prepend(b);input.tabIndex=-1;
  // One pill grows around its stationary lens; input stays in the same object.
