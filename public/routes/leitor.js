@@ -1,3 +1,4 @@
+import {contentQuery} from '../community.js';
 import {context} from '../route-context.js';
 import {copyText} from '../interactions.js';
 import {enhanceCards} from '../social.js';
@@ -6,7 +7,7 @@ export default async function render(main,route){
  const {el,api,button,card,names}=context(main,route);
  const id=route.split('/').at(-1);
  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))throw Error('Conteúdo não encontrado.');
- const {data:item}=await api('contents/'+id+'?safe=true');
+ const {data:item}=await api('contents/'+id+'?'+contentQuery());
  if(!main.isConnected)return;
  const article=el('article',undefined,'reader card');
  const back=el('a','← Explorar','secondary');back.href='/explorar';

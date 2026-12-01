@@ -2,8 +2,8 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Apiada Public API",
-    "version": "4.0.0-alpha.1",
-    "description": "Consulta anônima (60/min/IP) ou token opcional (120/min/chave). Tokens são somente leitura. Crie e revogue no painel /conta."
+    "version": "4.0.0-alpha.2",
+    "description": "Consulta anônima (60/min/IP) ou token opcional (120/min/chave). Tokens são somente leitura. Crie e revogue no painel /conta.\nModerate/dark e safe=false exigem sessão com opt-in 18+. Chaves de API permanecem somente leitura leve."
   },
   "servers": [
     {
@@ -1440,6 +1440,130 @@
           },
           "503": {
             "description": "Banco indisponível"
+          }
+        }
+      }
+    },
+    "/account/mode": {
+      "get": {
+        "summary": "Consultar elegibilidade e modo de humor",
+        "responses": {
+          "200": {
+            "description": "Operação concluída"
+          },
+          "403": {
+            "description": "Acesso não permitido"
+          }
+        }
+      },
+      "post": {
+        "summary": "Ativar ou desativar Modo Dark",
+        "responses": {
+          "200": {
+            "description": "Operação concluída"
+          },
+          "403": {
+            "description": "Acesso não permitido"
+          }
+        }
+      }
+    },
+    "/community/people": {
+      "get": {
+        "summary": "Pesquisar perfis públicos",
+        "responses": {
+          "200": {
+            "description": "Operação concluída"
+          },
+          "403": {
+            "description": "Acesso não permitido"
+          }
+        }
+      }
+    },
+    "/account/community/profile": {
+      "get": {
+        "summary": "Consultar perfil público próprio",
+        "responses": {
+          "200": {
+            "description": "Operação concluída"
+          },
+          "403": {
+            "description": "Acesso não permitido"
+          }
+        }
+      },
+      "post": {
+        "summary": "Salvar perfil público próprio",
+        "responses": {
+          "200": {
+            "description": "Operação concluída"
+          },
+          "403": {
+            "description": "Acesso não permitido"
+          }
+        }
+      }
+    },
+    "/account/community/follow": {
+      "post": {
+        "summary": "Seguir ou deixar de seguir",
+        "responses": {
+          "200": {
+            "description": "Operação concluída"
+          },
+          "403": {
+            "description": "Acesso não permitido"
+          }
+        }
+      }
+    },
+    "/account/community/following": {
+      "get": {
+        "summary": "Conteúdos leves de perfis seguidos",
+        "responses": {
+          "200": {
+            "description": "Operação concluída"
+          },
+          "403": {
+            "description": "Acesso não permitido"
+          }
+        }
+      }
+    },
+    "/community/comments/{id}": {
+      "get": {
+        "summary": "Comentários aprovados",
+        "responses": {
+          "200": {
+            "description": "Operação concluída"
+          },
+          "403": {
+            "description": "Acesso não permitido"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/account/community/comment": {
+      "post": {
+        "summary": "Enviar comentário para moderação",
+        "responses": {
+          "200": {
+            "description": "Operação concluída"
+          },
+          "403": {
+            "description": "Acesso não permitido"
           }
         }
       }

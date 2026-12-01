@@ -131,3 +131,6 @@ Rotas HTML explícitas com cleanUrls desativado; página public/404.html; diagn�
 ## 4.0 alpha — leia antes de atualizar
 
 Consulte [docs/RELEASE-4.md](docs/RELEASE-4.md) para escopo, testes, migração e pendências. Esta versão é para validação local/Preview, não publicação definitiva.
+
+## Atualização alpha.2
+Leia [notas da versão](docs/RELEASE-4.0-alpha.2.md) antes de publicar.
