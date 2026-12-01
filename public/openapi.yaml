@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Apiada Public API",
-    "version": "4.0.0-alpha.9",
+    "version": "4.0.0-alpha.10",
     "description": "Consulta anônima (60/min/IP) ou token opcional (120/min/chave). Tokens são somente leitura. Crie e revogue no painel /conta.\nModerate/dark e safe=false exigem sessão com opt-in 18+. Chaves de API permanecem somente leitura leve."
   },
   "servers": [

@@ -36,7 +36,7 @@ function warm(route,data=false){const key=route.startsWith('/p/')?'/p':route;if(
 const warmFrom=e=>{const a=e.target.closest?.('a[href]');if(!a)return;try{const u=new URL(a.href);if(u.origin===location.origin)warm(routeOf(u),true)}catch{}};
 for(const ev of ['pointerover','touchstart','focusin'])document.addEventListener(ev,warmFrom,{passive:true,capture:true});
 if(!navigator.connection?.saveData)(window.requestIdleCallback||(f=>setTimeout(f,1200)))(()=>{for(const r of ['/explorar','/maratona','/p','/contribuir'])warm(r)},{timeout:3000});
-const labels={'/':'Início','/explorar':'Explorar','/maratona':'Maratona','/docs':'Documentação da API','/contribuir':'Contribuir','/conta':'Minha conta','/termos':'Termos','/privacidade':'Privacidade','/erros':'Central de erros'};
+const labels={'/':'Início','/explorar':'Explorar','/maratona':'Rolê','/docs':'Documentação da API','/contribuir':'Contribuir','/conta':'Minha conta','/termos':'Termos','/privacidade':'Privacidade','/erros':'Central de erros'};
 let current=routeOf(location),activeTransition=null,queued=null;
 const scroller=rootSelect('#page');
 function updateNav(){document.querySelectorAll('[data-nav]').forEach(a=>{if(routeOf(new URL(a.getAttribute('href'),'http://apiada.local'))===current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.title='Apiada — '+(labels[current]||'Conteúdo aberto');document.dispatchEvent(new CustomEvent('apiada:react',{detail:{kind:'nav'}}))}

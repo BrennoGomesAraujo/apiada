@@ -25,23 +25,24 @@ export async function mountMode(){const button=document.querySelector('#dark-mod
 export function commentButton(item){const b=make('button','Comentar','social-action comment-action');b.type='button';b.innerHTML=icon('comment')+'<span>Comentar</span>';b.onclick=()=>openComments(item);return b;}
 export async function mountComments(item,root){
  if(item.intensity!=='light'||item.flags?.length){root.append(make('p','Comentários disponíveis apenas nos conteúdos leves.','muted'));return;}
- const list=make('div','Carregando comentários…','comment-list');const form=make('form',null,'comment-form');root.append(list,form);
+ const list=make('div','Carregando comentários…','comment-list');const form=make('form',null,'comment-form');root.append(form,list);
  let user=null;try{user=await session();}catch{}
  const {EmojiReactions}=await import('./emoji-reactions.js');
  async function load(){
   const rows=await communityCall('community/comments/'+item.id);
   let reactions={};try{reactions=await communityCall((user?'account/':'')+'community/reactions?content_id='+encodeURIComponent(item.id));}catch{/* reactions are optional */}
   if(!root.isConnected)return;list.replaceChildren();
-  for(const r of rows){const e=make('article',null,'comment-row');const message=make('p',r.body,'comment-message');const meta=make('div',null,'comment-meta');meta.append(make('small',new Date(r.created_at).toLocaleDateString('pt-BR'),'muted'));
+  for(const r of rows){const e=make('article',null,'comment-row');const av=make('div',(r.author||'?').slice(0,1).toUpperCase(),'avatar');const main=make('div',null,'comment-main');
+   const message=make('p',r.body,'comment-message');const meta=make('div',null,'comment-meta');meta.append(make('strong',r.author),make('small','· '+new Date(r.created_at).toLocaleDateString('pt-BR',{day:'numeric',month:'short'}),'muted'));
    if(user){const flag=make('button','Denunciar','text-link comment-report');flag.type='button';flag.onclick=async()=>{flag.disabled=true;try{await communityCall('account/community/comment/report',{id:r.id});e.remove();notify('Denúncia enviada. O comentário vai para revisão.','info');}catch(x){flag.disabled=false;notify(x.code==='NOT_FOUND'?'Você não pode denunciar o próprio comentário.':x.message,'warning');}};meta.append(flag);}
-   e.append(make('strong',r.author),message,meta);EmojiReactions(e,message,reactions[r.id]||[],{user,update:(emoji,enabled)=>communityCall('account/community/reactions',{comment_id:r.id,emoji,enabled})});list.append(e);}
+   main.append(meta,message);e.append(av,main);EmojiReactions(main,message,reactions[r.id]||[],{user,update:(emoji,enabled)=>communityCall('account/community/reactions',{comment_id:r.id,emoji,enabled})});list.append(e);}
   if(!rows.length)list.append(make('p','Ainda sem comentários. Comece a conversa!','muted'));
  }
  try{await load();}catch(e){list.textContent=e.message;return;}
  if(!user){const a=make('a','Entre para comentar','primary');a.href='/conta';form.append(a);return;}
- const t=make('textarea');t.placeholder='Escreva seu comentário…';t.maxLength=280;t.required=true;t.setAttribute('aria-label','Comentário');
- const b=make('button',null,'primary send-button');b.innerHTML=icon('send')+'<span>Comentar</span>';const counter=make('small','0 / 280','muted comment-counter');
- t.oninput=()=>counter.textContent=t.value.length+' / 280';form.append(t,counter,b);
+ const t=make('textarea');t.placeholder='Poste sua resposta';t.maxLength=280;t.required=true;t.setAttribute('aria-label','Comentário');
+ const b=make('button',null,'primary send-button');b.innerHTML='<span>Responder</span>';const counter=make('small','0 / 280','muted comment-counter');
+ t.oninput=()=>{counter.textContent=t.value.length+' / 280';t.style.height='auto';t.style.height=Math.min(200,t.scrollHeight)+'px';};const who=make('div',(user.display_name||user.email||'?').slice(0,1).toUpperCase(),'avatar');const field=make('div',null,'comment-field');const foot=make('div',null,'comment-foot');foot.append(counter,b);field.append(t,foot);form.append(who,field);
  form.onsubmit=async e=>{e.preventDefault();b.disabled=true;try{await communityCall('account/community/comment',{content_id:item.id,body:t.value});t.value='';counter.textContent='0 / 280';await load();}catch(x){notify(x.message,'error');}finally{b.disabled=false;}};
 }
 async function openComments(item){if(item.intensity!=='light'||item.flags?.length){notify('Comentários disponíveis apenas nos conteúdos leves.','info');return;}const d=make('dialog',null,'comments-dialog card');const top=make('div',null,'section-head');const close=make('button','Fechar ×','secondary');close.onclick=()=>d.close();top.append(make('h2','Na roda de conversa.'),close);d.append(top);document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();await mountComments(item,d);}

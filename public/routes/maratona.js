@@ -3,7 +3,7 @@ import {contentQuery} from '../community.js';
 import {context} from '../route-context.js';
 import {enhanceCards,skeleton} from '../social.js';
 
-/* Maratona — a deck you drag sideways.
+/* Rolê (route /maratona) — a deck you drag sideways.
    Drag right (or press →) for the next text, drag left (or press ←) to go back.
    Every card is a spring: it follows the finger, carries the release velocity, and the cards under it
    rise as it leaves. The next cards are fetched and rendered ahead of time, so a swipe never waits. */
@@ -13,16 +13,37 @@ const FLING=95,FLING_DAMP=15;      // a card leaving the deck: loose, keeps its 
 const AHEAD=7;                     // fetch the next page when this few cards are left
 const WINDOW=[-1,0,1,2];           // cards kept rendered: previous, current, next, the one after
 
-/* the first page is requested before the route opens (hover, touch or idle), so opening the deck is usually instant */
+/* the first page is requested before the route opens (hover, touch or idle), so opening the deck is usually instant.
+   Every request has a timeout and a few retries; a refused Dark request falls back to the plain feed instead of failing. */
+const stamp=()=>document.documentElement.dataset.mode==='dark'?'dark':'clean';
+async function getPage(q,tries=3){
+ let last;
+ for(let n=0;n<tries;n++){
+  try{
+   const r=await fetch('/v1/'+q,{headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(9000)});
+   const j=await r.json().catch(()=>({}));
+   if(r.ok&&j.success&&Array.isArray(j.data))return j;
+   const code=j.error?.code;
+   if(code==='DARK_NOT_ALLOWED'||r.status===403){const plain=new URLSearchParams(q.split('?')[1]);plain.set('intensity','light');plain.set('safe','true');q='random?'+plain;last=Error('Modo Dark indisponível agora.');continue;}
+   last=Error(j.error?.message||'Não foi possível carregar.');
+  }catch(e){last=e.name==='TimeoutError'?Error('A conexão demorou demais.'):e;}
+  await new Promise(r=>setTimeout(r,350*(n+1)));
+ }
+ throw last||Error('Não foi possível carregar.');
+}
 let head=null;
 const firstQuery=()=>'random?'+contentQuery('amount=10&exclude_ids=');
-export function prefetch(){const q=firstQuery();if(head&&head.q===q&&Date.now()-head.at<20000)return;head={q,at:Date.now(),p:fetch('/v1/'+q,{headers:{'Content-Type':'application/json'}}).then(r=>r.ok?r.json():Promise.reject(Error('x'))).then(j=>j.success?j:Promise.reject(Error('x')))};head.p.catch(()=>{head=null;});}
+export function prefetch(){const q=firstQuery();if(head&&head.q===q&&Date.now()-head.at<20000)return;head={q,at:Date.now(),p:getPage(q,1)};head.p.catch(()=>{head=null;});}
+/* last page seen, per mode: shown right away if the network is slow */
+const CK='apiada-deck-';
+const readCache=()=>{try{const a=JSON.parse(sessionStorage.getItem(CK+stamp())||'null');return Array.isArray(a)&&a.length?a:null;}catch{return null;}};
+const writeCache=a=>{try{sessionStorage.setItem(CK+stamp(),JSON.stringify(a.slice(0,10)));}catch{/* private mode */}};
 
 export default async function render(main,route){
  const {el,api,button,card,heading}=context(main,route);main.classList.add('marathon-shell');
- heading('Maratona.','Arraste: direita avança, esquerda volta.');
+ heading('Rolê.','Arraste: direita avança, esquerda volta.');
  const still=calm();
- const stage=el('div',undefined,'deck');stage.setAttribute('role','group');stage.setAttribute('aria-roledescription','carrossel');stage.setAttribute('aria-label','Maratona de textos');
+ const stage=el('div',undefined,'deck');stage.setAttribute('role','group');stage.setAttribute('aria-roledescription','carrossel');stage.setAttribute('aria-label','Rolê de textos');
  const status=el('p','Carregando…','marathon-progress');status.setAttribute('aria-live','polite');
  const tools=el('div',undefined,'marathon-actions');
  const prev=button('← Voltar',()=>go(-1)),next=button('Próxima →',()=>go(1),'primary');tools.append(prev,next);
@@ -38,9 +59,9 @@ export default async function render(main,route){
   pending=(async()=>{
    let r;const q='random?'+contentQuery('amount=10&exclude_ids='+items.slice(-100).map(x=>x.id).join(','));
    if(page===1&&head&&head.q===q&&Date.now()-head.at<20000){try{r=await head.p;}catch{r=null;}head=null;}
-   if(!r)r=await api(q);
+   if(!r)r=await getPage(q);
    const known=new Set(items.map(x=>x.id));items.push(...r.data.filter(x=>!known.has(x.id)));
-   page++;exhausted=r.data.length<10;
+   if(page===1)writeCache(r.data);page++;exhausted=r.data.length<10;
   })().finally(()=>{pending=null;});
   return pending;
  }
@@ -51,8 +72,8 @@ export default async function render(main,route){
  function build(i){
   if(slots.has(i)||i<0||i>=total())return;
   const wrap=el('div',undefined,'deck-slot');
-  if(i>=items.length){wrap.append(el('p','Você viu tudo por hoje. Volte mais tarde!','notice'));wrap.firstChild.classList.add('card','marathon-card','deck-end');}
-  else{const c=card(items[i]);c.classList.add('marathon-card');c.querySelector('.story-excerpt')?.classList.remove('story-excerpt');c.querySelector('.read-story')?.remove();wrap.append(c);requestAnimationFrame(()=>fit(wrap));enhanceCards(wrap,[items[i]]).then(()=>fit(wrap)).catch(()=>{});}
+  if(i>=items.length){wrap.append(el('p','Você zerou o rolê por hoje. Volte mais tarde!','notice'));wrap.firstChild.classList.add('card','marathon-card','deck-end');}
+  else{const c=card(items[i]);c.classList.add('marathon-card');const ex=c.querySelector('.story-excerpt');if(ex){ex.classList.remove('story-excerpt');ex.classList.add('deck-long');c.classList.add('is-long');c.querySelector('.more-toggle')?.addEventListener('click',()=>setTimeout(()=>fit(wrap),0));}wrap.append(c);requestAnimationFrame(()=>fit(wrap));enhanceCards(wrap,[items[i]]).then(()=>fit(wrap)).catch(()=>{});}
   const W=stage.clientWidth||360;
   const s={el:wrap,x:i<index?-W*1.4:0,y:0,r:0,s:.9,o:0,vx:0,vy:0,vr:0,vs:0,vo:0,dragging:false,i};
   slots.set(i,s);stage.append(wrap);paint(s);
@@ -65,7 +86,7 @@ export default async function render(main,route){
  const W=()=>stage.clientWidth||360;
  /* the whole text must fit inside the card: the biggest size (up to 34 px) at which nothing overflows, never below 12 px (beyond that the text scrolls inside the card) */
  function fit(wrap){
-  const c=wrap.firstElementChild,body=c?.querySelector('.content');if(!body||!c.clientHeight)return;body.style.flex='1 1 auto';
+  const c=wrap.firstElementChild,body=c?.querySelector('.content');if(!body||!c.clientHeight)return;if(c.classList.contains('is-long')){body.style.fontSize='';return;}body.style.flex='1 1 auto';
   let lo=12,hi=Math.min(34,Math.max(19,W()/15)),best=lo;
   while(lo<=hi){const mid=(lo+hi)>>1;body.style.fontSize=mid+'px';if(body.scrollHeight<=body.clientHeight+1){best=mid;lo=mid+1;}else hi=mid-1;}
   body.style.fontSize=best+'px';
@@ -131,7 +152,7 @@ export default async function render(main,route){
  function bounce(delta){const c=slots.get(index);if(!c)return;c.vx+=delta*900;c.vr+=delta*24;wake();}
  function label(){
   prev.disabled=index===0;next.disabled=index>=total()-1&&exhausted;
-  status.textContent=index>=items.length?'Fim da maratona':'Texto '+(index+1);
+  status.textContent=index>=items.length?'Fim do rolê':'Texto '+(index+1);
  }
 
  /* ── dragging ───────────────────────────────────────────────────────────────── */
@@ -181,7 +202,13 @@ export default async function render(main,route){
  };
  document.addEventListener('keydown',onKey);
 
- try{await fetchMore();}catch(e){stage.replaceChildren(el('p',e.message||'Não foi possível carregar.','notice error'),button('Tentar de novo',()=>{main.replaceChildren();render(main,route);}));status.textContent='';return;}
+ const retry=()=>{main.replaceChildren();render(main,route);};
+ const first=fetchMore();first.catch(()=>{});
+ const cached=readCache();
+ const outcome=await Promise.race([first.then(()=>'ok',e=>e),new Promise(r=>setTimeout(()=>r('slow'),cached?1500:3e5))]);
+ if(!main.isConnected)return;
+ if(outcome==='slow'){items=cached.slice();status.textContent='';first.then(()=>{if(main.isConnected){fill();label();}}).catch(()=>{});}
+ else if(outcome!=='ok'){stage.replaceChildren(el('p',(outcome&&outcome.message)||'Não foi possível carregar.','notice error'),button('Tentar de novo',retry,'primary'));status.textContent='';return;}
  stage.replaceChildren();
  if(!items.length){stage.append(el('p','Nada por aqui ainda.','notice'));status.textContent='';return;}
  fill();label();

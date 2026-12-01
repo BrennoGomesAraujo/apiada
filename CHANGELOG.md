@@ -1,3 +1,10 @@
+## 4.0.0-alpha.10
+
+- Maratona agora é **Rolê** (a rota continua /maratona). Carregamento robusto: timeout, novas tentativas, fallback para o feed normal quando o Dark é recusado e cache da última página para abrir na hora.
+- Corrigido card em branco no Rolê (o texto era espremido a zero quando os botões ocupavam o card).
+- Textos longos mostram só uma prévia com "Ver tudo" / "Mostrar menos" (feed, início, biblioteca e Rolê).
+- Página da piada (/p/:id) refeita no estilo X/Twitter: barra com voltar, autor com avatar, texto grande, ações, caixa de resposta e respostas em linha com avatar.
+
 ## 4.0.0-alpha.9
 
 - Leitor (/p/:id) corrigido: não falha mais fora do Modo Dark, sem caixas duplicadas, com mensagens de erro claras; comentários aparecem abaixo da piada.
