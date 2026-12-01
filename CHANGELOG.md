@@ -1,3 +1,15 @@
+## 4.0.0-alpha.9
+
+- Leitor (/p/:id) corrigido: não falha mais fora do Modo Dark, sem caixas duplicadas, com mensagens de erro claras; comentários aparecem abaixo da piada.
+- Piadas e comentários publicados já nascem aprovados; só voltam para moderação quando denunciados (novo botão "Denunciar" nos comentários).
+- Salvar agora alterna: primeiro clique salva (escolhe pasta), segundo remove (`unsave`).
+- Explorar e Maratona carregam piadas aleatórias a cada visita.
+- Menos notificações: só eventos relevantes.
+- Modo Dark em cache local (`apiada-mode`): toda página já abre escura, reconciliando em segundo plano.
+- Ícone do site (favicon, PWA, apple-touch) trocado pelo sorriso.
+- Maratona: texto se ajusta ao card, deck cabe na tela com os botões visíveis.
+- Migrações: 202612020002_auto_approve_reports, 202612020003_unsave_action.
+
 ## 4.0.0-alpha.4
 - Rebuilt shared 3D mascot with a single spring loop, projected mouth, interactive welcome mascot and responsive sizing.
 - Fixed workspace metric and shortcut layout, contrast and navigation at narrow widths.

@@ -143,3 +143,23 @@ html[data-motion=off] .deck-slot{will-change:auto}
 
 .footer-switch{background:none;border:0;padding:0;margin-left:14px;font:inherit;color:inherit;opacity:.8;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .footer-switch:hover{opacity:1}
+
+.marathon-card .content{line-height:1.28;text-wrap:pretty}
+.marathon-card .story-title{font-size:clamp(18px,3vw,24px);margin:0 0 4px}
+.deck-slot>.card{padding:clamp(18px,3.5vw,32px)}.deck{height:min(70dvh,680px)}
+
+/* Maratona: the deck takes the screen that is left, the text is fitted into it */
+.marathon-shell .lead{display:none}
+.marathon-shell h1{font-size:clamp(34px,5vw,48px);margin:0 0 10px}
+.deck{height:clamp(380px,calc(100dvh - 340px),700px);min-height:0}
+.marathon-card{justify-content:flex-start!important}
+.marathon-card .content{margin-block:auto}
+.marathon-card .story-title{display:none}
+.marathon-card .direct-actions,.marathon-card .actions{margin-top:10px!important}
+.marathon-card .rating-row{margin-top:6px}
+@media(max-width:820px){.deck{height:clamp(340px,calc(100dvh - 330px),620px)}}
+
+.deck-slot>.card.marathon-card{overflow:hidden}
+.marathon-card .content{margin-block:0;flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;overscroll-behavior:contain}
+.marathon-card .content::before,.marathon-card .content::after{content:"";margin-block:auto}
+.marathon-card>*{flex:0 0 auto}.marathon-card>.content{flex:1 1 auto}

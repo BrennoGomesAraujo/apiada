@@ -15,7 +15,7 @@ const WINDOW=[-1,0,1,2];           // cards kept rendered: previous, current, ne
 
 /* the first page is requested before the route opens (hover, touch or idle), so opening the deck is usually instant */
 let head=null;
-const firstQuery=()=>'contents?'+contentQuery('page=1&limit=10&count=0');
+const firstQuery=()=>'random?'+contentQuery('amount=10&exclude_ids=');
 export function prefetch(){const q=firstQuery();if(head&&head.q===q&&Date.now()-head.at<20000)return;head={q,at:Date.now(),p:fetch('/v1/'+q,{headers:{'Content-Type':'application/json'}}).then(r=>r.ok?r.json():Promise.reject(Error('x'))).then(j=>j.success?j:Promise.reject(Error('x')))};head.p.catch(()=>{head=null;});}
 
 export default async function render(main,route){
@@ -36,7 +36,7 @@ export default async function render(main,route){
  async function fetchMore(){
   if(exhausted)return;if(pending)return pending;
   pending=(async()=>{
-   let r;const q='contents?'+contentQuery('page='+page+'&limit=10&count=0');
+   let r;const q='random?'+contentQuery('amount=10&exclude_ids='+items.slice(-100).map(x=>x.id).join(','));
    if(page===1&&head&&head.q===q&&Date.now()-head.at<20000){try{r=await head.p;}catch{r=null;}head=null;}
    if(!r)r=await api(q);
    const known=new Set(items.map(x=>x.id));items.push(...r.data.filter(x=>!known.has(x.id)));
@@ -52,7 +52,7 @@ export default async function render(main,route){
   if(slots.has(i)||i<0||i>=total())return;
   const wrap=el('div',undefined,'deck-slot');
   if(i>=items.length){wrap.append(el('p','Você viu tudo por hoje. Volte mais tarde!','notice'));wrap.firstChild.classList.add('card','marathon-card','deck-end');}
-  else{const c=card(items[i]);c.classList.add('marathon-card');wrap.append(c);enhanceCards(wrap,[items[i]]).catch(()=>{});}
+  else{const c=card(items[i]);c.classList.add('marathon-card');c.querySelector('.story-excerpt')?.classList.remove('story-excerpt');c.querySelector('.read-story')?.remove();wrap.append(c);requestAnimationFrame(()=>fit(wrap));enhanceCards(wrap,[items[i]]).then(()=>fit(wrap)).catch(()=>{});}
   const W=stage.clientWidth||360;
   const s={el:wrap,x:i<index?-W*1.4:0,y:0,r:0,s:.9,o:0,vx:0,vy:0,vr:0,vs:0,vo:0,dragging:false,i};
   slots.set(i,s);stage.append(wrap);paint(s);
@@ -63,6 +63,16 @@ export default async function render(main,route){
   ensure();wake();
  }
  const W=()=>stage.clientWidth||360;
+ /* the whole text must fit inside the card: the biggest size (up to 34 px) at which nothing overflows, never below 12 px (beyond that the text scrolls inside the card) */
+ function fit(wrap){
+  const c=wrap.firstElementChild,body=c?.querySelector('.content');if(!body||!c.clientHeight)return;body.style.flex='1 1 auto';
+  let lo=12,hi=Math.min(34,Math.max(19,W()/15)),best=lo;
+  while(lo<=hi){const mid=(lo+hi)>>1;body.style.fontSize=mid+'px';if(body.scrollHeight<=body.clientHeight+1){best=mid;lo=mid+1;}else hi=mid-1;}
+  body.style.fontSize=best+'px';
+ }
+ const refit=()=>{for(const s of slots.values())fit(s.el);};
+ let rt=0;new ResizeObserver(()=>{cancelAnimationFrame(rt);rt=requestAnimationFrame(refit);}).observe(stage);
+ document.fonts?.ready.then(refit);
  // where a card at offset k from the current one wants to be
  function target(s){
   const k=s.i-index,w=W();
