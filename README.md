@@ -127,3 +127,7 @@ Central de notificações com histórico da aba (sem tokens ou dados de autentic
 ## 3.3.1 — Publicação Vercel
 
 Rotas HTML explícitas com cleanUrls desativado; página public/404.html; diagnósticos de transporte Supabase sem segredos. Configure as variáveis na Vercel antes do novo deploy. Teste /v1/health e /v1/daily; READY não garante conexão com o banco.
+
+## 4.0 alpha — leia antes de atualizar
+
+Consulte [docs/RELEASE-4.md](docs/RELEASE-4.md) para escopo, testes, migração e pendências. Esta versão é para validação local/Preview, não publicação definitiva.

@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Apiada Public API",
-    "version": "3.0.0",
+    "version": "4.0.0-alpha.1",
     "description": "Consulta anônima (60/min/IP) ou token opcional (120/min/chave). Tokens são somente leitura. Crie e revogue no painel /conta."
   },
   "servers": [
@@ -1427,6 +1427,19 @@
           },
           "400": {
             "description": "ID inválido"
+          }
+        }
+      }
+    },
+    "/bootstrap": {
+      "get": {
+        "summary": "Catálogos, estatísticas e destaques diários em uma consulta",
+        "responses": {
+          "200": {
+            "description": "Objeto data: types, categories, intensities, stats, daily; date no envelope"
+          },
+          "503": {
+            "description": "Banco indisponível"
           }
         }
       }

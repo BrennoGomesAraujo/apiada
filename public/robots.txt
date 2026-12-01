@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin-api/
+Disallow: /conta
+Sitemap: https://apiada.com/sitemap.xml

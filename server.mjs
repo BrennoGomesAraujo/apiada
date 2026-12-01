@@ -13,10 +13,14 @@ const types = {
   '.json': 'application/json',
   '.yaml': 'text/yaml; charset=utf-8',
   '.ico': 'image/x-icon',
+  '.png': 'image/png',
+  '.webmanifest':'application/manifest+json',
+  '.txt':'text/plain; charset=utf-8',
+  '.xml':'application/xml; charset=utf-8',
   '.csv': 'text/csv; charset=utf-8',
   '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
 };
-const pages = new Set(['/', '/explorar', '/contribuir', '/docs', '/privacidade', '/termos', '/conta', '/erros']);
+const pages = new Set(['/', '/explorar', '/contribuir', '/docs', '/privacidade', '/termos', '/conta', '/erros', '/maratona']);
 const port = Number(process.env.PORT || 3000);
 
 const server = http.createServer(async (req, res) => {
@@ -24,7 +28,7 @@ const server = http.createServer(async (req, res) => {
   if (/^\/(?:api\/)?v1(?:\/|$)|^\/admin-api\//.test(pathname)) {
     return handle(req, res);
   }
-  const name = pages.has(pathname) ? 'index.html' : pathname === '/admin' ? 'admin.html' : pathname.slice(1);
+  const name = (pages.has(pathname)||/^\/p\/[0-9a-f-]{36}$/i.test(pathname)) ? 'index.html' : pathname === '/admin' ? 'admin.html' : pathname.slice(1);
   const file = resolve(root, name);
   const rel = relative(root, file);
   if (!rel || rel === '..' || rel.startsWith('..' + sep) || isAbsolute(rel)) {
