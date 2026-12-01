@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Apiada Public API",
-    "version": "4.0.0-alpha.10",
+    "version": "4.0.0-alpha.11",
     "description": "Consulta anônima (60/min/IP) ou token opcional (120/min/chave). Tokens são somente leitura. Crie e revogue no painel /conta.\nModerate/dark e safe=false exigem sessão com opt-in 18+. Chaves de API permanecem somente leitura leve."
   },
   "servers": [
@@ -1465,6 +1465,19 @@
           "403": {
             "description": "Acesso não permitido"
           }
+        }
+      }
+    },
+    "/community/u/{username}": {
+      "get": {
+        "summary": "Perfil público de um humorista e suas piadas (24 por página)",
+        "parameters": [
+          {"name": "username", "in": "path", "required": true, "schema": {"type": "string", "pattern": "^[a-z0-9_]{3,24}$"}},
+          {"name": "page", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 500}}
+        ],
+        "responses": {
+          "200": {"description": "Operação concluída"},
+          "404": {"description": "Perfil não encontrado ou não público"}
         }
       }
     },

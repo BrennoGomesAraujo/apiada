@@ -39,6 +39,18 @@ const CK='apiada-deck-';
 const readCache=()=>{try{const a=JSON.parse(sessionStorage.getItem(CK+stamp())||'null');return Array.isArray(a)&&a.length?a:null;}catch{return null;}};
 const writeCache=a=>{try{sessionStorage.setItem(CK+stamp(),JSON.stringify(a.slice(0,10)));}catch{/* private mode */}};
 
+
+const ICON={zap:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7z"/><path d="M9.5 9.5c0 2.5 2.5 5 5 5l1-1.5-2-1-1 1c-1 0-2.5-1.5-2.5-2.5l1-1-1-2z"/></svg>',
+ open:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>'};
+/* one slim toolbar at the bottom of the card: like · save · comment · zap · open (icons, labels for screen readers) */
+function compact(c){
+ const row=c.querySelector('.social-controls');if(!row||row.dataset.compact)return;row.dataset.compact='1';row.classList.add('deck-toolbar');
+ for(const b of row.querySelectorAll('.social-action')){const t=b.querySelector(':scope>span:not([data-count])');if(t){b.setAttribute('aria-label',b.getAttribute('aria-label')||t.textContent);t.classList.add('sr-label');}}
+ const links=c.querySelectorAll('.direct-actions a');
+ links.forEach((a,k)=>{a.className='social-action deck-link';a.setAttribute('aria-label',k?'Abrir':'Mandar no zap');a.innerHTML=k?ICON.open:ICON.zap;row.append(a);});
+ c.querySelector('.direct-actions')?.remove();
+}
+
 export default async function render(main,route){
  const {el,api,button,card,heading}=context(main,route);main.classList.add('marathon-shell');
  heading('Rolê.','Arraste: direita avança, esquerda volta.');
@@ -46,8 +58,11 @@ export default async function render(main,route){
  const stage=el('div',undefined,'deck');stage.setAttribute('role','group');stage.setAttribute('aria-roledescription','carrossel');stage.setAttribute('aria-label','Rolê de textos');
  const status=el('p','Carregando…','marathon-progress');status.setAttribute('aria-live','polite');
  const tools=el('div',undefined,'marathon-actions');
- const prev=button('← Voltar',()=>go(-1)),next=button('Próxima →',()=>go(1),'primary');tools.append(prev,next);
- main.append(stage,tools,status);skeleton(stage,1);
+ const arrow=d=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+ const prev=button('',()=>go(-1),'deck-nav');prev.innerHTML=arrow('M15 6l-6 6 6 6');prev.setAttribute('aria-label','Voltar');
+ const next=button('',()=>go(1),'deck-nav primary');next.innerHTML=arrow('M9 6l6 6-6 6');next.setAttribute('aria-label','Próxima');
+ tools.append(prev,status,next);
+ main.append(stage,tools);skeleton(stage,1);
 
  let items=[],index=0,page=1,exhausted=false,pending=null;
  const slots=new Map();            // index → {el,x,y,r,s,o,vx,vy,vr,vs,vo,dragging,drop}
@@ -73,7 +88,7 @@ export default async function render(main,route){
   if(slots.has(i)||i<0||i>=total())return;
   const wrap=el('div',undefined,'deck-slot');
   if(i>=items.length){wrap.append(el('p','Você zerou o rolê por hoje. Volte mais tarde!','notice'));wrap.firstChild.classList.add('card','marathon-card','deck-end');}
-  else{const c=card(items[i]);c.classList.add('marathon-card');const ex=c.querySelector('.story-excerpt');if(ex){ex.classList.remove('story-excerpt');ex.classList.add('deck-long');c.classList.add('is-long');c.querySelector('.more-toggle')?.addEventListener('click',()=>setTimeout(()=>fit(wrap),0));}wrap.append(c);requestAnimationFrame(()=>fit(wrap));enhanceCards(wrap,[items[i]]).then(()=>fit(wrap)).catch(()=>{});}
+  else{const c=card(items[i]);c.classList.add('marathon-card');const ex=c.querySelector('.story-excerpt');if(ex){ex.classList.remove('story-excerpt');ex.classList.add('deck-long');c.classList.add('is-long');c.querySelector('.more-toggle')?.addEventListener('click',()=>setTimeout(()=>fit(wrap),0));}wrap.append(c);requestAnimationFrame(()=>fit(wrap));enhanceCards(wrap,[items[i]]).then(()=>{compact(c);fit(wrap);}).catch(()=>{});}
   const W=stage.clientWidth||360;
   const s={el:wrap,x:i<index?-W*1.4:0,y:0,r:0,s:.9,o:0,vx:0,vy:0,vr:0,vs:0,vo:0,dragging:false,i};
   slots.set(i,s);stage.append(wrap);paint(s);
@@ -92,6 +107,15 @@ export default async function render(main,route){
   body.style.fontSize=best+'px';
  }
  const refit=()=>{for(const s of slots.values())fit(s.el);};
+ /* the deck takes exactly the room left between the title and the controls, so card + controls always fit the screen */
+ function size(){
+  if(!main.isConnected){removeEventListener('resize',size);visualViewport?.removeEventListener('resize',size);return;}
+  const vh=visualViewport?.height||innerHeight;const nav=document.querySelector('.bottom-nav');const navH=nav&&getComputedStyle(nav).display!=='none'?nav.getBoundingClientRect().height:0;
+  const top=stage.getBoundingClientRect().top+scrollY-(document.scrollingElement?.scrollTop||0);
+  const h=Math.round(vh-top-tools.offsetHeight-navH-(innerWidth<820?22:40));
+  stage.style.height=Math.max(300,Math.min(680,h))+'px';
+ }
+ addEventListener('resize',size,{passive:true});visualViewport?.addEventListener('resize',size,{passive:true});requestAnimationFrame(size);
  let rt=0;new ResizeObserver(()=>{cancelAnimationFrame(rt);rt=requestAnimationFrame(refit);}).observe(stage);
  document.fonts?.ready.then(refit);
  // where a card at offset k from the current one wants to be
@@ -152,7 +176,7 @@ export default async function render(main,route){
  function bounce(delta){const c=slots.get(index);if(!c)return;c.vx+=delta*900;c.vr+=delta*24;wake();}
  function label(){
   prev.disabled=index===0;next.disabled=index>=total()-1&&exhausted;
-  status.textContent=index>=items.length?'Fim do rolê':'Texto '+(index+1);
+  status.textContent=index>=items.length?'Fim':String(index+1);
  }
 
  /* ── dragging ───────────────────────────────────────────────────────────────── */

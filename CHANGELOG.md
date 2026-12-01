@@ -1,3 +1,12 @@
+## 4.0.0-alpha.11
+
+- Rolê: card compacto com uma barra de ícones (curtir, salvar, comentar, zap, abrir), estrelas ocultas, controles redondos menores com contador, e altura do baralho medida na tela, então card e controles sempre cabem (corrige a barra cortada no iPhone).
+- Explorar em mural estilo Pinterest/Instagram: colunas em alvenaria (2 no celular, até 5 no desktop), tiles coloridos, textos curtos em destaque, longos com prévia; abas e filtros em pílulas roláveis; tentativas automáticas e fallback do Dark para leve.
+- Humoristas: tiles de perfil; o seu aparece como "Você" (antes o botão Seguir em si mesmo gerava "Dados inválidos ou não permitidos").
+- Perfil público em /u/:usuario no estilo Pinterest: avatar grande, @, piadas · seguidores · seguindo, bio, Seguir e Compartilhar, mural das piadas criadas com rolagem infinita.
+- API: `GET /v1/community/u/:username` (e `/v1/account/community/u/:username`).
+- Migração 202612030001_public_profiles (já aplicada no Supabase).
+
 ## 4.0.0-alpha.10
 
 - Maratona agora é **Rolê** (a rota continua /maratona). Carregamento robusto: timeout, novas tentativas, fallback para o feed normal quando o Dark é recusado e cache da última página para abrir na hora.
