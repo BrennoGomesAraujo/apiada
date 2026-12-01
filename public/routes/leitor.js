@@ -1,6 +1,7 @@
 import {contentQuery} from '../community.js';
 import {context} from '../route-context.js';
 import {copyText} from '../interactions.js';
+import {ruleTitle} from '../story.js';
 import {enhanceCards} from '../social.js';
 import {notify} from '../notifications.js';
 export default async function render(main,route){
@@ -12,7 +13,7 @@ export default async function render(main,route){
  const article=el('article',undefined,'reader card');
  const back=el('a','← Explorar','secondary');back.href='/explorar';
  const text=item.content||item.setup||'';
- const title=item.title||((item.content?.length>280)?text.split(/[.!?\n]/)[0].slice(0,64).replace(/\s+\S*$/,'')+'…':names[item.type]||'Uma dose de humor');
+ const title=item.title||((item.content?.length>280)?ruleTitle(text):names[item.type]||'Uma dose de humor');
  article.append(back,el('div',names[item.type]||'Conteúdo','eyebrow'),el('h1',title));
  const by=el('p',item.author_name||'Comunidade Apiada','muted');article.append(by);
  const body=el('div',undefined,'reader-body');for(const line of text.split(/\n\s*\n/))body.append(el('p',line,line.startsWith('—')?'speech':undefined));

@@ -6,3 +6,24 @@ import {revealGeometry} from '../public/theme-motion.js';
 test('palette reveal reaches all four corners, even when the trigger is at an edge',()=>{for(const [x,y,w,h] of [[1360,40,1440,900],[330,36,390,844],[0,0,320,600],[999,-10,390,844]]){const g=revealGeometry(x,y,w,h);for(const a of [0,w])for(const b of [0,h])assert.ok(g.radius>=Math.hypot(g.x-a,g.y-b));assert.ok(g.x>=0&&g.x<=w&&g.y>=0&&g.y<=h)}});
 test('all face features rotate consistently through yaw and pitch',()=>{for(const yaw of [-.7,0,.7])for(const pitch of [-.6,0,.6])for(const [x,y] of [[-.235,-.17],[.235,-.17],[-.29,.15],[0,.62],[.29,.15]]){const p=projectFace(x,y,yaw,pitch,40);assert.ok(Number.isFinite(p.x)&&Number.isFinite(p.y));assert.ok(p.x>=10&&p.x<=90&&p.y>=10&&p.y<=90);assert.ok(p.scale>=.35&&p.scale<=1)}});
 test('workspace has separated metrics, interactive mascot and mode toggle',()=>{const s=readFileSync('public/workspace.js','utf8'),css=readFileSync('public/experience.css','utf8');assert.equal((s.match(/class="card metric-card"/g)||[]).length,3);assert.match(s,/Watcher\(main.querySelector\('#welcome-mascot'\)/);assert.match(css,/\.workspace-overview \.workspace-metrics \.metric-card\{display:grid/);assert.match(css,/palette-reveal::view-transition-new\(root\)/)});
+
+import {ruleTitle,readingMinutes} from '../public/story.js';
+import {delayFor,words} from '../public/motion.js';
+test('story titles are cut on a word, capitalised and never empty',()=>{
+ const long='era uma vez um programador que prometeu entregar o projeto na sexta, mas a sexta veio sem aviso. Depois veio o fim.';
+ const t=ruleTitle(long);assert.ok(t.length<=57+1);assert.ok(t.endsWith('…'));assert.ok(/^Era uma vez/.test(t));assert.ok(!/\s…$/.test(t));assert.ok(long.startsWith(t.slice(0,-1).replace(/^E/,'e')));
+ assert.equal(ruleTitle('Oi. Tudo bem com você por aí hoje?'),'Oi. Tudo bem com você por aí hoje');
+ assert.equal(ruleTitle('  "Fim de papo!" Ele saiu.'),'Fim de papo. Ele saiu');assert.equal(ruleTitle('"Hoje o trabalho foi leve, ninguém reclamou de nada!" Ele saiu.'),'Hoje o trabalho foi leve, ninguém reclamou de nada');
+ assert.equal(ruleTitle(''),'Uma história');assert.equal(ruleTitle(null),'Uma história');
+ assert.equal(readingMinutes('a b c'),1);assert.equal(readingMinutes('palavra '.repeat(401)),3);
+});
+test('card entrance cascade is quick and capped',()=>{assert.equal(delayFor(0),0);assert.equal(delayFor(2),90);assert.equal(delayFor(500),360);assert.equal(delayFor(-3),0);assert.deepEqual(words('  um  dois\ttrês '),['um','dois','três'])});
+test('mascot keeps Bencho attribution, native DOM and the mapped tokens',()=>{
+ const js=readFileSync('public/watcher.js','utf8'),css=readFileSync('public/experience.css','utf8'),tokens=readFileSync('public/tokens.css','utf8');
+ assert.match(js,/bencho\.dev\/blocks\/eye-tracker/);assert.match(js,/MIT/);assert.ok(!/from ['"]react['"]/.test(js));
+ assert.match(js,/Math\.pow\(0\.73/);assert.match(js,/apiada:react/);
+ for(const t of ['--card:var(--surface)','--fill-slab:var(--watch-mid)','--fill-on:var(--watch-face)'])assert.ok(css.includes(t),t);
+ assert.match(tokens,/--font-ui:/);assert.match(tokens,/--ease-spring:/);
+ assert.match(css,/prefers-reduced-motion:reduce\)\{\.card\.enter/);
+});
+test('reactions are dispatched from likes and copies',()=>{const i=readFileSync('public/interactions.js','utf8');assert.match(i,/react\('like'\)/);assert.match(i,/react\('copy'\)/);assert.match(readFileSync('public/app.js','utf8'),/startMotion\(\)/)});
