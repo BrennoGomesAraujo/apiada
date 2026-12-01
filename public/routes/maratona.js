@@ -1,3 +1,4 @@
+import {calm} from '../motion-pref.js';
 import {contentQuery} from '../community.js';
 import {context} from '../route-context.js';
 import {enhanceCards,skeleton} from '../social.js';
@@ -9,13 +10,18 @@ import {enhanceCards,skeleton} from '../social.js';
 
 const STIFF=210,DAMP=23;           // resting spring
 const FLING=95,FLING_DAMP=15;      // a card leaving the deck: loose, keeps its momentum
-const AHEAD=6;                     // fetch the next page when this few cards are left
+const AHEAD=7;                     // fetch the next page when this few cards are left
 const WINDOW=[-1,0,1,2];           // cards kept rendered: previous, current, next, the one after
+
+/* the first page is requested before the route opens (hover, touch or idle), so opening the deck is usually instant */
+let head=null;
+const firstQuery=()=>'contents?'+contentQuery('page=1&limit=10&count=0');
+export function prefetch(){const q=firstQuery();if(head&&head.q===q&&Date.now()-head.at<20000)return;head={q,at:Date.now(),p:fetch('/v1/'+q,{headers:{'Content-Type':'application/json'}}).then(r=>r.ok?r.json():Promise.reject(Error('x'))).then(j=>j.success?j:Promise.reject(Error('x')))};head.p.catch(()=>{head=null;});}
 
 export default async function render(main,route){
  const {el,api,button,card,heading}=context(main,route);main.classList.add('marathon-shell');
  heading('Maratona.','Arraste: direita avança, esquerda volta.');
- const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const still=calm();
  const stage=el('div',undefined,'deck');stage.setAttribute('role','group');stage.setAttribute('aria-roledescription','carrossel');stage.setAttribute('aria-label','Maratona de textos');
  const status=el('p','Carregando…','marathon-progress');status.setAttribute('aria-live','polite');
  const tools=el('div',undefined,'marathon-actions');
@@ -30,9 +36,11 @@ export default async function render(main,route){
  async function fetchMore(){
   if(exhausted)return;if(pending)return pending;
   pending=(async()=>{
-   const r=await api('contents?'+contentQuery('page='+page+'&limit=20&count=0'));
+   let r;const q='contents?'+contentQuery('page='+page+'&limit=10&count=0');
+   if(page===1&&head&&head.q===q&&Date.now()-head.at<20000){try{r=await head.p;}catch{r=null;}head=null;}
+   if(!r)r=await api(q);
    const known=new Set(items.map(x=>x.id));items.push(...r.data.filter(x=>!known.has(x.id)));
-   page++;exhausted=r.data.length<20;
+   page++;exhausted=r.data.length<10;
   })().finally(()=>{pending=null;});
   return pending;
  }

@@ -24,13 +24,13 @@ test('mascot keeps Bencho attribution, native DOM and the mapped tokens',()=>{
  assert.match(js,/Math\.pow\(0\.73/);assert.match(js,/apiada:react/);
  for(const t of ['--card:var(--surface)','--fill-slab:var(--tile)','--fill-on:var(--mascot-ink)'])assert.ok(css.includes(t),t);
  assert.match(tokens,/--font-ui:/);assert.match(tokens,/--ease-spring:/);
- assert.match(css,/prefers-reduced-motion:reduce\)\{\.card\.enter/);
+ assert.match(css,/html\[data-motion=off\] \.card\.enter/);
 });
 test('reactions are dispatched from likes and copies',()=>{const i=readFileSync('public/interactions.js','utf8');assert.match(i,/react\('like'\)/);assert.match(i,/react\('copy'\)/);assert.match(readFileSync('public/app.js','utf8'),/startMotion\(\)/)});
 
 test('fire transition rides the view transition as its own layer, and is skipped for reduced motion',()=>{
  const js=readFileSync('public/theme-motion.js','utf8'),css=readFileSync('public/experience.css','utf8'),c=readFileSync('public/community.js','utf8');
- assert.match(js,/view-transition-name:fx-fire/);assert.match(js,/getComputedTiming\(\)\?*\.progress|getComputedTiming\?\.\(\)\.progress/);assert.match(js,/prefers-reduced-motion: reduce/);
+ assert.match(js,/view-transition-name:fx-fire/);assert.match(js,/getComputedTiming\(\)\?*\.progress|getComputedTiming\?\.\(\)\.progress/);assert.match(js,/calm\(\)/);
  assert.match(css,/view-transition-group\(fx-fire\)/);assert.match(c,/effect:on\?'fire':'sun'/);
 });
 test('password toggle is centred without a transform that :active can replace',()=>{const css=readFileSync('public/style.css','utf8');assert.match(css,/\.password-toggle\{[^}]*top:0;bottom:0;margin-block:auto[^}]*transform:none/)});
@@ -44,4 +44,12 @@ test('alpha.7: deck, icons, warm loading and fixed tokens',()=>{
  assert.ok(app.includes('function warm(')&&app.includes('isPublic'));
  assert.ok(com.includes('const warm=')&&!com.includes("const status=await communityCall('account/mode');if(status.allowed){const changed"));
  assert.ok(rd.includes('intensity=any')&&!rd.includes('contentQuery'));
+});
+
+test('alpha.7b: motion switch, eyes are strokes, OS reduce-motion no longer strips transforms',()=>{
+ const mp=readFileSync('public/motion-pref.js','utf8'),w=readFileSync('public/watcher.js','utf8'),css=readFileSync('public/experience.css','utf8')+readFileSync('public/style.css','utf8');
+ assert.match(mp,/data-motion|dataset\.motion/);assert.ok(!/prefers-reduced-motion/.test(css));
+ assert.ok(!/\.watcher-3d \*\{animation:none/.test(css));
+ assert.match(w,/class="watch-eye" fill="none"/);assert.ok(!w.includes('<rect rx="3.5"/>'));
+ for(const f of ['app.js','theme-motion.js','motion.js','watcher.js','routes/maratona.js'])assert.ok(!/prefers-reduced-motion/.test(readFileSync('public/'+f,'utf8')),f);
 });

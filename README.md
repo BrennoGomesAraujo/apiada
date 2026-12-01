@@ -130,11 +130,19 @@ Rotas HTML explícitas com cleanUrls desativado; página public/404.html; diagn�
 
 ## 4.0 alpha — leia antes de atualizar
 
-Consulte [docs/RELEASE-4.md](docs/RELEASE-4.md) para escopo, testes, migração e pendências. Esta versão é para validação local/Preview, não publicação definitiva.
+Consulte [docs/releases/RELEASE-4.0.md](docs/releases/RELEASE-4.0.md) para escopo, testes, migração e pendências. Esta versão é para validação local/Preview, não publicação definitiva.
 
 ## Atualização alpha.2
-Leia [notas da versão](docs/RELEASE-4.0-alpha.2.md) antes de publicar.
+Leia [notas da versão](docs/releases/RELEASE-4.0-alpha.2.md) antes de publicar.
 
 ## Alpha.3 — Microinterações
 
 Execute `npm.cmd install` antes de `npm.cmd run dev`. O postinstall copia Morphicons 1.7.1 para public/vendor; a Vercel também executa `npm run build`. Sem CDN. Veja [notas da versão](docs/RELEASE-4.0-alpha.3.md).
+
+
+## Estrutura do repositório
+- `public/` — site (JS ES modules sem build): `app.js` (rotas), `routes/` (páginas), `watcher.js` (mascote), `theme-motion.js` (transição de tema), `style.css` + `experience.css` + `tokens.css`.
+- `lib/api.mjs` e `api/index.js` — API (funções serverless) · `server.mjs` — servidor local.
+- `supabase/migrations/` — migrações SQL em ordem cronológica.
+- `tests/` — testes (`npm test`) · `scripts/` — verificação e vendor de ícones.
+- `docs/` — documentação técnica; `docs/releases/` notas de versão; `docs/prompts/` prompts prontos (ex.: Supabase).

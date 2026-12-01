@@ -1,3 +1,4 @@
+import {calm} from './motion-pref.js';
 /* ══ Apiada mascot — the smile ═════════════════════════════
    The smile from the home ticket: a ring, two short eyes, one curve. Simple on purpose.
    Built on Bencho's MIT-licensed Eye tracker (https://bencho.dev/blocks/eye-tracker),
@@ -41,7 +42,7 @@ export function projectFace(x, y, yaw, pitch, R = 42) {
 
 /* a preference, not a live input */
 const reduced = () =>
-  matchMedia('(prefers-reduced-motion: reduce)').matches || !!navigator.connection?.saveData;
+  calm();
 
 /* ── the face, in the ticket's own 150-unit box ─────────────
    ring r=58; eyes are two short strokes at (±27, 64); the mouth is the ticket's curve
@@ -110,13 +111,14 @@ function paint(p, now) {
        shape, and an eye narrowed for depth gets elliptical corners */
     const w = EYE.w * v.scale;
     const h = Math.max(0.8, EYE.h * k * lid);
-    const r = eye.firstElementChild;
-    eye.setAttribute('transform', `translate(${(v.x + C - 50).toFixed(2)} ${(v.y + C - 50).toFixed(2)}) rotate(${tilt.toFixed(2)})`);
-    r.setAttribute('x', (-w / 2).toFixed(2));
-    r.setAttribute('y', (-h / 2).toFixed(2));
-    r.setAttribute('width', w.toFixed(2));
-    r.setAttribute('height', h.toFixed(2));
-    r.setAttribute('rx', Math.min(w, h) / 2);
+    /* an eye is a stroked segment, exactly like the mouth and the ring: the same primitive, written as a path
+       with absolute coordinates (no transform attribute, no rect), so no stylesheet or engine quirk can shift it */
+    const cx = v.x + C - 50, cy = v.y + C - 50, a = (tilt * Math.PI) / 180;
+    let d, sw;
+    if (h >= w) { const half = (h - w) / 2; d = `M${(cx - Math.sin(a) * half).toFixed(2)} ${(cy - Math.cos(a) * half).toFixed(2)}L${(cx + Math.sin(a) * half).toFixed(2)} ${(cy + Math.cos(a) * half).toFixed(2)}`; sw = w; }
+    else { const half = (w - h) / 2; d = `M${(cx - Math.cos(a) * half).toFixed(2)} ${(cy + Math.sin(a) * half).toFixed(2)}L${(cx + Math.cos(a) * half).toFixed(2)} ${(cy - Math.sin(a) * half).toFixed(2)}`; sw = Math.max(0.8, h); }
+    eye.setAttribute('d', d);
+    eye.setAttribute('stroke-width', sw.toFixed(2));
     eye.style.opacity = v.depth < 0.05 ? '0' : '1';
   });
 
@@ -291,7 +293,7 @@ function install() {
     if (document.hidden) { cancelAnimationFrame(frame); frame = last = 0; clearTimeout(blinkTimer); pointer = null; }
     else { wake(); scheduleBlink(); }
   });
-  matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', () => {
+  document.addEventListener('apiada:motion', () => {
     if (reduced()) {
       cancelAnimationFrame(frame); frame = last = 0; clearTimeout(blinkTimer);
       for (const p of pets) { p.state = freshState(); paint(p, performance.now()); }
@@ -324,7 +326,7 @@ export function Watcher(host, { follow = 60, bounce = 30, size, interactive = fa
     (tile ? `<rect class="watch-tile" x="3" y="3" width="144" height="144" rx="40"/>` : '') +
     `<g transform="translate(${C} ${C}) scale(${k}) translate(${-C} ${-C})">` +
     `<circle class="watch-ring" cx="${C}" cy="${C}" r="${R}" fill="none" stroke-width="${tile ? 8 : 6}"/>` +
-    `<g class="watch-eye"><rect rx="3.5"/></g><g class="watch-eye"><rect rx="3.5"/></g>` +
+    `<path class="watch-eye" fill="none" stroke-linecap="round"/><path class="watch-eye" fill="none" stroke-linecap="round"/>` +
     `<path class="watch-mouth" fill="none" stroke-width="${tile ? 9 : 7}" stroke-linecap="round" stroke-linejoin="round"/>` +
     `</g></svg>`;
   if (old) old.replaceWith(face); else host.replaceChildren(face);

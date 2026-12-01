@@ -1,8 +1,8 @@
+import {calm} from './motion-pref.js';
 // Apiada fluid-motion layer: cards arrive in a quick cascade. Original code; the only Bencho
 // source in the project is the MIT-licensed Eye tracker, adapted in watcher.js.
 // One MutationObserver on the persistent #page shell; nothing runs when the person asked for
 // less motion or is on Save-Data.
-const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || !!navigator.connection?.saveData;
 
 /* delay for the i-th item of a batch: a quick cascade that never makes a long list wait */
 export const delayFor = (i, step = 45, max = 360) => Math.min(max, Math.max(0, i) * step);

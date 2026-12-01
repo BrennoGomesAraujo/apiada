@@ -11,6 +11,12 @@
 
 # Changelog
 
+## 4.0.0-alpha.8
+- **Why the desktop looked broken:** Windows was reporting "reduce motion" (power saving, remote sessions, animations off). That one flag turned off the fire transition, the mascot and the deck, and a stylesheet rule for it (`transform:none` on every mascot child) also stripped the SVG transform of the eyes, which then jumped to the tile corner.
+- One switch for all animation: `public/motion-pref.js` (`html[data-motion]`), **on by default**, with an "Animações: ligadas/desligadas" control in the footer. The OS flag no longer disables the site silently; Data Saver still does.
+- Mascot eyes are drawn as stroked paths (same primitive as the ring and mouth), with absolute coordinates and no transform attribute, so no stylesheet can move them. Removed the old alpha.4 3D rules.
+- Maratona loads faster: pages of 10, the first page is requested on hover/touch of the link, the deck shows the first card as soon as it arrives and keeps fetching ahead.
+
 ## 4.0.0-alpha.7
 - Mascot works the same on desktop and touch: thicker eyes and ring on the small tile (they were 2 px at header size), no hover-only transforms, a fixed SVG origin, and the Dark-mode cream tile no longer turns coral on a coral panel.
 - Maratona is a deck: drag a card sideways with spring physics (tilt, release velocity, the cards below rise). Right or → advances, left or ← goes back. Cards are fetched a page ahead and the next two are already rendered.
@@ -34,7 +40,7 @@
 - Explorar filters show their default option while the catalogue loads instead of two empty boxes.
 - Tokens `--ease-spring` and `--font-ui` added; Bencho's `--card`, `--fill-slab` and `--fill-on` are mapped on the mascot root only.
 ## 4.0.0-alpha.1
-Fundação modular, bootstrap, cache de leituras públicas, navegação mobile, feed incremental, Maratona simplificada, leitor de histórias, compartilhamento direto e cabeçalhos de segurança report-only. 35 testes automatizados. Veja docs/RELEASE-4.md para limites e critérios. Não é a versão 4.0 final.
+Fundação modular, bootstrap, cache de leituras públicas, navegação mobile, feed incremental, Maratona simplificada, leitor de histórias, compartilhamento direto e cabeçalhos de segurança report-only. 35 testes automatizados. Veja docs/releases/RELEASE-4.0.md para limites e critérios. Não é a versão 4.0 final.
 
 ## 4.0.0-alpha.2
-Central da conta, microinterações, modo Dark autenticado, perfis públicos, seguir e comentários moderados. Ver docs/RELEASE-4.0-alpha.2.md.
+Central da conta, microinterações, modo Dark autenticado, perfis públicos, seguir e comentários moderados. Ver docs/releases/RELEASE-4.0-alpha.2.md.

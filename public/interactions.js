@@ -1,15 +1,10 @@
+import {calm} from './motion-pref.js';
 import {notify} from './notifications.js';
 // Vanilla adaptations of Bencho's Eye Tracker, Seek and Action Node ideas.
 // See docs/microinteractions.md. No React runtime or additional navigation layer.
-const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||!!navigator.connection?.saveData;
+const reduce=()=>calm();
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 export { Watcher as EyeTracker } from './watcher.js';
-export function Search(input){
- if(!input||input.parentElement.classList.contains('seek'))return;const box=document.createElement('div');box.className='seek';input.before(box);box.append(input);const b=document.createElement('button');b.type='button';b.className='seek-lens';b.setAttribute('aria-label','Abrir pesquisa');b.setAttribute('aria-expanded','false');b.innerHTML='<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5" stroke-linecap="round"/></svg>';box.prepend(b);input.tabIndex=-1;
- // One pill grows around its stationary lens; input stays in the same object.
- function open(on){box.classList.toggle('open',on);b.setAttribute('aria-expanded',String(on));input.tabIndex=on?0:-1;if(on)input.focus();else b.focus()}
- b.onclick=()=>open(!box.classList.contains('open'));input.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();input.value='';input.dispatchEvent(new Event('input'));open(false)}});box.addEventListener('focusout',()=>queueMicrotask(()=>{if(!box.contains(document.activeElement)&&!input.value){box.classList.remove('open');b.setAttribute('aria-expanded','false');input.tabIndex=-1}}));
-}
 // Clipboard fallback also works in older browsers and some embedded webviews.
 export async function copyText(text){if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(text);return;}catch{}}const t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.cssText='position:fixed;left:0;top:0;opacity:0;width:1px;height:1px';const focus=document.activeElement;document.body.append(t);t.select();t.setSelectionRange(0,t.value.length);let ok=false;try{ok=document.execCommand('copy')}catch{}finally{t.remove();focus?.focus?.({preventScroll:true});}if(!ok)throw Error('Cópia não permitida pelo navegador.');}
 const react=kind=>document.dispatchEvent(new CustomEvent('apiada:react',{detail:{kind}}));

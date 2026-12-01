@@ -1,3 +1,4 @@
+import {calm} from './motion-pref.js';
 // Adapted from the supplied Bencho Emoji reactions (MIT, bencho.dev/licence).
 // One picker per comment, not one loop per emoji. The flight lands on a real chip.
 // Server results are authoritative: no fake counts and no animation on rejected writes.
@@ -5,7 +6,7 @@ import {icon,setIcon} from './icons.js';
 import {notify} from './notifications.js';
 const emojis=[['👍','Gostei'],['❤️','Amei'],['😂','Ri muito'],['😮','Surpresa'],['😢','Triste'],['🔥','Sensacional']];
 const make=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls;if(text!=null)e.textContent=text;return e};
-const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData;
+const reduce=()=>calm()||navigator.connection?.saveData;
 let active=null;
 export function EmojiReactions(comment,message,initial,{user,update}){const root=make('div','rxn-root');const chips=make('div','rxn-chips');const trigger=make('button','rxn-trigger');trigger.type='button';trigger.innerHTML=icon('smileplus');trigger.setAttribute('aria-label','Adicionar reação');trigger.setAttribute('aria-expanded','false');const picker=make('div','rxn-picker');picker.hidden=true;picker.setAttribute('role','group');picker.setAttribute('aria-label','Escolha uma reação');root.append(chips,trigger);comment.append(root);message.after(picker);let data=Array.isArray(initial)?initial:[],busy=false;
 function close(){picker.hidden=true;message.hidden=false;trigger.setAttribute('aria-expanded','false');setIcon(trigger,'smileplus');if(active===root)active=null;}

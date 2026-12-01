@@ -1,3 +1,4 @@
+import {calm} from './motion-pref.js';
 // Full-document reveal with no fake state: commit is called once, only after authorization.
 //
 // Two ways in:
@@ -157,7 +158,7 @@ let running = null;
 export async function transitionTheme(commit, origin, { effect } = {}) {
   if (running) await running;
   const root = document.documentElement;
-  const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData;
+  const motion = !calm() && !navigator.connection?.saveData;
   const r = origin?.getBoundingClientRect();
   const g = revealGeometry(r ? r.left + r.width / 2 : innerWidth / 2, r ? r.top + r.height / 2 : innerHeight / 2, innerWidth, innerHeight);
   let done = false;
