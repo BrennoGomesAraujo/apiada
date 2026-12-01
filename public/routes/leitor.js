@@ -1,4 +1,4 @@
-import {contentQuery} from '../community.js';
+import {isDark} from '../community.js';
 import {context} from '../route-context.js';
 import {copyText} from '../interactions.js';
 import {ruleTitle} from '../story.js';
@@ -8,8 +8,11 @@ export default async function render(main,route){
  const {el,api,button,card,names}=context(main,route);
  const id=route.split('/').at(-1);
  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))throw Error('Conteúdo não encontrado.');
- const {data:item}=await api('contents/'+id+'?'+contentQuery());
+ let item;
+ try{({data:item}=await api('contents/'+id+'?intensity=any&safe=false'));}
+ catch(e){if(!main.isConnected)return;const box=el('article',undefined,'reader card');const back=el('a','← Explorar','secondary');back.href='/explorar';box.append(back,el('h1',e.code==='NOT_FOUND'?'Esse texto não está mais aqui.':'Não deu para abrir agora.'),el('p',e.code==='NOT_FOUND'?'Ele pode ter sido removido ou ainda estar em análise.':'Confira a conexão e tente de novo.','muted'));if(e.code!=='NOT_FOUND')box.append(button('Tentar novamente',()=>render(main,route)));main.append(box);return;}
  if(!main.isConnected)return;
+ if(item.intensity&&item.intensity!=='light'&&!isDark()){const box=el('article',undefined,'reader card');const back=el('a','← Explorar','secondary');back.href='/explorar';box.append(back,el('h1','Conteúdo do modo Dark'),el('p','Este texto é para maiores de 18 anos. Entre no modo Dark (a chama no topo) para ler.','muted'));main.append(box);return;}
  const article=el('article',undefined,'reader card');
  const back=el('a','← Explorar','secondary');back.href='/explorar';
  const text=item.content||item.setup||'';

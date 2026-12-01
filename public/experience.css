@@ -83,8 +83,8 @@ html[data-theme] .workspace-page .workspace-nav .workspace-group button[aria-sel
 .watcher-3d{--mascot-ink:#412a1c;--tile:#f9d84a;--card:var(--surface);--fill-slab:var(--tile);--fill-on:var(--mascot-ink);--watch-face:var(--mascot-ink);color:var(--mascot-ink)}
 .watch-tile-cream{--tile:#fff6dc}
 .watch-bare{--mascot-ink:currentColor}
-html[data-mode=dark] .watcher-3d:not(.watch-bare){--tile:#ff694f;--mascot-ink:#2a0f09}
-html[data-mode=dark] .watch-tile-cream{--tile:#2a1a15;--mascot-ink:#ff947e}
+html[data-mode=dark] .watcher-3d:not(.watch-bare):not(.watch-tile-cream){--tile:#ff694f;--mascot-ink:#2a0f09}
+html[data-mode=dark] .watcher-3d.watch-tile-cream{--tile:#2a1a15;--mascot-ink:#ff947e}
 /* the ring and the mouth are strokes, the eyes are filled strokes: all one ink */
 .watcher-3d .watch-tile{fill:var(--tile)}
 .watcher-3d .watch-ring{fill:none;stroke:var(--mascot-ink)!important}
@@ -112,3 +112,33 @@ html[data-mode=dark] .watch-tile-cream{--tile:#2a1a15;--mascot-ink:#ff947e}
 html.palette-reveal::view-transition-group(fx-fire){z-index:9;animation:none}
 html.palette-reveal::view-transition-old(fx-fire){display:none}
 html.palette-reveal::view-transition-new(fx-fire){animation:none;mix-blend-mode:normal}
+
+/* alpha.7 — same on desktop and touch: no hover-only transforms on the face, fixed SVG origin, nothing spills out of the tile */
+.watcher-3d .watch-eye{transform-box:view-box!important;transform-origin:0 0!important}
+.watcher-3d svg{overflow:hidden}
+.welcome-face,.workspace-welcome:hover .welcome-face{rotate:0deg!important;scale:1!important}
+.welcome-face .watcher-3d,.welcome-face .watcher-3d:hover{rotate:0deg!important}
+
+/* alpha.7 — bottom-nav icons are SVG now (same stroke as the header icons) */
+.bottom-nav a span{display:grid;place-items:center;font-size:0;line-height:0;height:26px}
+.bottom-nav a span svg{width:24px;height:24px;display:block}
+.bottom-nav .create-link span{width:36px;height:36px;height:36px}
+.bottom-nav .create-link span svg{width:22px;height:22px;stroke-width:2.2}
+/* no tap delay and no 300 ms double-tap wait anywhere; press feedback is instant, not eased in */
+a,button,summary,select,label,input,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a.primary,a.secondary,.card{transition-delay:0s}
+button:active,a.primary:active,a.secondary:active{transition-duration:.06s}
+
+/* alpha.7 — Maratona is a deck: cards are stacked, a spring loop (routes/maratona.js) moves them */
+.marathon-shell{max-width:560px;overflow-x:clip}
+.deck{position:relative;height:min(66dvh,620px);min-height:380px;margin-top:8px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.deck.dragging{cursor:grabbing}
+.deck-slot{position:absolute;inset:0;display:flex;will-change:transform,opacity;transform-origin:50% 90%}
+.deck-slot>.card{flex:1;min-height:0;margin:0;overflow:auto;overscroll-behavior:contain;box-shadow:0 18px 40px -22px #3b24118c}
+.deck-slot>.card.marathon-card{min-height:0}
+.deck-slot a,.deck-slot button{-webkit-user-drag:none}
+.deck-end{display:grid;place-items:center;text-align:center}
+.marathon-actions{margin-top:18px}
+@media(max-width:820px){.deck{height:clamp(320px,calc(100dvh - 400px),560px);min-height:0}.marathon-shell .lead{display:none}.marathon-shell h1{margin-bottom:6px}.marathon-actions{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.deck-slot{will-change:auto}}
+.deck{margin-bottom:36px}

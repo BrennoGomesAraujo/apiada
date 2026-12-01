@@ -31,6 +31,17 @@ test('reactions are dispatched from likes and copies',()=>{const i=readFileSync(
 test('fire transition rides the view transition as its own layer, and is skipped for reduced motion',()=>{
  const js=readFileSync('public/theme-motion.js','utf8'),css=readFileSync('public/experience.css','utf8'),c=readFileSync('public/community.js','utf8');
  assert.match(js,/view-transition-name:fx-fire/);assert.match(js,/getComputedTiming\(\)\?*\.progress|getComputedTiming\?\.\(\)\.progress/);assert.match(js,/prefers-reduced-motion: reduce/);
- assert.match(css,/view-transition-group\(fx-fire\)/);assert.match(c,/effect:'fire'/);assert.match(c,/effect:'sun'/);
+ assert.match(css,/view-transition-group\(fx-fire\)/);assert.match(c,/effect:on\?'fire':'sun'/);
 });
 test('password toggle is centred without a transform that :active can replace',()=>{const css=readFileSync('public/style.css','utf8');assert.match(css,/\.password-toggle\{[^}]*top:0;bottom:0;margin-block:auto[^}]*transform:none/)});
+
+test('alpha.7: deck, icons, warm loading and fixed tokens',()=>{
+ const m=readFileSync('public/routes/maratona.js','utf8'),app=readFileSync('public/app.js','utf8'),css=readFileSync('public/experience.css','utf8'),html=readFileSync('public/index.html','utf8'),com=readFileSync('public/community.js','utf8'),rd=readFileSync('public/routes/leitor.js','utf8');
+ assert.ok(m.includes('pointermove')&&m.includes('WINDOW')&&m.includes('AHEAD'));
+ assert.ok(!m.includes('touchstart'));
+ assert.ok(css.includes('.watcher-3d.watch-tile-cream')&&css.includes('touch-action:manipulation'));
+ assert.ok(!html.includes('▤')&&html.includes('<svg'));
+ assert.ok(app.includes('function warm(')&&app.includes('isPublic'));
+ assert.ok(com.includes('const warm=')&&!com.includes("const status=await communityCall('account/mode');if(status.allowed){const changed"));
+ assert.ok(rd.includes('intensity=any')&&!rd.includes('contentQuery'));
+});

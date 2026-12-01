@@ -50,7 +50,7 @@ const reduced = () =>
 const BOX = 150;
 const C = 75;
 const R = 58;
-const EYE = { x: 27 / R, y: -11 / R, w: 7, h: 15 };
+const EYE = { x: 27 / R, y: -11 / R, w: 9, h: 17 };
 const MOUTH = [[48, 88], [60, 113], [90, 113], [102, 88]];
 const STEPS = 14;
 
@@ -318,14 +318,14 @@ export function Watcher(host, { follow = 60, bounce = 30, size, interactive = fa
   else face.setAttribute('aria-hidden', 'true');
   face.className = 'eye-tracker watcher-3d' + (interactive ? ' watcher-play' : '') + (tile ? ' watch-tile-' + tile : ' watch-bare');
   if (size) face.style.setProperty('--watch-size', `${size}px`);
-  const k = tile ? 0.66 : 1;
+  const k = tile ? 0.8 : 1;
   face.innerHTML =
     `<svg viewBox="0 0 ${BOX} ${BOX}" width="${BOX}" height="${BOX}" aria-hidden="true" focusable="false">` +
     (tile ? `<rect class="watch-tile" x="3" y="3" width="144" height="144" rx="40"/>` : '') +
     `<g transform="translate(${C} ${C}) scale(${k}) translate(${-C} ${-C})">` +
-    `<circle class="watch-ring" cx="${C}" cy="${C}" r="${R}" fill="none" stroke-width="6"/>` +
+    `<circle class="watch-ring" cx="${C}" cy="${C}" r="${R}" fill="none" stroke-width="${tile ? 8 : 6}"/>` +
     `<g class="watch-eye"><rect rx="3.5"/></g><g class="watch-eye"><rect rx="3.5"/></g>` +
-    `<path class="watch-mouth" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<path class="watch-mouth" fill="none" stroke-width="${tile ? 9 : 7}" stroke-linecap="round" stroke-linejoin="round"/>` +
     `</g></svg>`;
   if (old) old.replaceWith(face); else host.replaceChildren(face);
 

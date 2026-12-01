@@ -11,6 +11,15 @@
 
 # Changelog
 
+## 4.0.0-alpha.7
+- Mascot works the same on desktop and touch: thicker eyes and ring on the small tile (they were 2 px at header size), no hover-only transforms, a fixed SVG origin, and the Dark-mode cream tile no longer turns coral on a coral panel.
+- Maratona is a deck: drag a card sideways with spring physics (tilt, release velocity, the cards below rise). Right or → advances, left or ← goes back. Cards are fetched a page ahead and the next two are already rendered.
+- New SVG icons in the bottom navigation, including a new Maratona icon.
+- No click delay: `touch-action: manipulation`, instant press feedback, shorter page fade, route modules fetched on hover/touch/idle, and `/p/:id` navigates inside the app.
+- The flame starts on the same frame: session and mode status are warmed in the background and the server write runs in parallel (rolled back if refused).
+- Opening a text (`/p/:id`) no longer fails: it is fetched by id without the feed filters; Dark texts outside Dark mode show a clear notice.
+- "Central de moderação" shortened to "Moderação".
+
 ## 4.0.0-alpha.6
 - Back to the old identity. The mascot is now the smile from the home ticket — a ring, two short eyes and one curve — on the old butter tile in the header; the eyes and mouth turn with the pointer on a sphere (Bencho's MIT Eye tracker projection, attribution kept in `public/watcher.js`). The home ticket's smile follows the pointer too. The 3D blob, the navigation pill and the word-by-word headings from alpha.5 are gone.
 - Fixed the show-password button jumping out of place while pressed (a global `button:active{transform}` replaced its centring transform).
