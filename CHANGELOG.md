@@ -1,3 +1,8 @@
+## 4.0.0-alpha.4
+- Rebuilt shared 3D mascot with a single spring loop, projected mouth, interactive welcome mascot and responsive sizing.
+- Fixed workspace metric and shortcut layout, contrast and navigation at narrow widths.
+- Whole-document palette reveal with reduced-motion fallback; Dark authorization remains server-side.
+
 ## 4.0.0-alpha.3
 - Mascote SVG com projeção esférica e boca integrada.
 - Reações de comentários persistidas no Supabase.

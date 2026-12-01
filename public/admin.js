@@ -1,6 +1,5 @@
 import {OneTimeCode} from './one-time-code.js';
 import {Watcher} from './watcher.js';
-import {EyeTracker} from './interactions.js';
 import {notify,clearNotifications} from './notifications.js';
 import {viewSwitch} from './views.js';
 import {errorTitle} from './errors.js';
@@ -12,4 +11,3 @@ function pane(name){for(const x of ['review','staff','accounts']){const p=$('#'+
 $('#comments-tab').onclick=openCommentQueue;$('#accounts-tab').onclick=()=>pane('accounts');$('#review-tab').onclick=()=>pane('review');if($('#staff-tab'))$('#staff-tab').onclick=()=>pane('staff');$('#accounts-search').onsubmit=e=>{e.preventDefault();accountsPage=1;accounts()};$('#accounts-prev').onclick=()=>{if(accountsPage>1){accountsPage--;accounts()}};$('#accounts-next').onclick=()=>{accountsPage++;accounts()};
 await Promise.all([load(),overview()])}async function init(){try{const s=await call('session');if(s.mfa_required)mfa(s);else await dashboard(s)}catch(e){if(e.status===401)login();else if(e.status===403){main.replaceChildren(el('p','Esta conta não tem acesso à moderação.','notice error'));const a=el('a','Voltar à minha conta','secondary');a.href='/conta';main.append(a)}else{main.replaceChildren(el('p',e.message,'notice error'));const retry=el('button','Tentar novamente','secondary');retry.onclick=init;main.append(retry)}}}document.documentElement.dataset.theme=localStorage.getItem('apiada-theme')||'light';Watcher(document.querySelector('.brand'));init();
 
-EyeTracker(document.querySelector('.brand'));
