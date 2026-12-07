@@ -1,3 +1,10 @@
+## 4.0.0-alpha.12
+
+- Rolê no Modo Dark não trava mais: com poucas piadas (o feed acabava), o carregamento entrava num laço infinito que congelava a página. Agora para quando o feed termina.
+- Modo Dark mostra todas as intensidades (leve, moderada e dark), não só as 3 piadas dark do banco.
+- Comentários no estilo Instagram: avatar pequeno, nome e tempo relativo ("7 h"), ações discretas, emojis rápidos e campo em pílula com "Publicar" pequeno. Abre como folha de baixo no celular (arraste para fechar) e painel centralizado no desktop.
+- Minha Conta: navegação com ícones; no celular vira uma faixa de pílulas deslizável e fixa no topo, no desktop uma lista lateral. Biblioteca e Moderação entram como atalhos; botão Sair com ícone.
+
 ## 4.0.0-alpha.11
 
 - Rolê: card compacto com uma barra de ícones (curtir, salvar, comentar, zap, abrir), estrelas ocultas, controles redondos menores com contador, e altura do baralho medida na tela, então card e controles sempre cabem (corrige a barra cortada no iPhone).

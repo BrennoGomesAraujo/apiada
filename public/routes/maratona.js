@@ -81,7 +81,8 @@ export default async function render(main,route){
   return pending;
  }
  const total=()=>items.length+(exhausted?1:0);   // the last slot is the "you saw everything" card
- const ensure=()=>{const left=items.length-index;if(left<2||(left<=AHEAD&&!navigator.connection?.saveData))fetchMore().then(fill).catch(()=>{});};
+ // exhausted or already loading: nothing to do (an exhausted feed used to loop fetchMore→fill→ensure forever and freeze the page)
+ const ensure=()=>{if(exhausted||pending)return;const left=items.length-index;if(left<2||(left<=AHEAD&&!navigator.connection?.saveData))fetchMore().then(fill).catch(()=>{});};
 
  /* ── cards ───────────────────────────────────────────────────────────────────── */
  function build(i){
